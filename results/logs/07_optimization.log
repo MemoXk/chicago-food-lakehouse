@@ -1,0 +1,36 @@
+
+==============================================================================
+A. Partition pruning
+==============================================================================
+[saved] results/plans/A0_flat_parquet_date_filter.txt
+A0_flat_parquet_date_filter                   median=0.409s  runs=[0.515, 0.417, 0.409, 0.388, 0.356]
+[saved] results/plans/A1_partitioned_date_filter_only.txt
+A1_partitioned_date_filter_only               median=0.443s  runs=[0.432, 0.524, 0.443, 0.448, 0.382]
+[saved] results/plans/A2_partitioned_partition_filter.txt
+A2_partitioned_partition_filter               median=0.283s  runs=[0.292, 0.283, 0.246, 0.291, 0.246]
+same result: True
+
+==============================================================================
+B. Caching (4-query workload on Silver)
+==============================================================================
+00:32:49.530 [Thread-6] WARN  org.apache.spark.sql.catalyst.util.SparkStringUtils - Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[saved] results/plans/B0_no_cache_query.txt
+[saved] results/plans/B1_cached_query.txt
+no cache median=4.824s  cache fill=1.552s  cached median=0.627s
+
+==============================================================================
+C. Broadcast join (violations x inspections)
+==============================================================================
+[saved] results/plans/C0_sort_merge_join.txt
+C0_sort_merge_join                            median=3.391s  runs=[3.854, 3.391, 3.339, 3.427, 3.377]
+[saved] results/plans/C1_broadcast_hash_join.txt
+C1_broadcast_hash_join                        median=3.162s  runs=[3.144, 3.236, 2.915, 3.193, 3.162]
+
+==============================================================================
+D. Repartitioning: 320 small files vs 3 compacted files
+==============================================================================
+[saved] results/plans/D0_320_small_files.txt
+D0_320_small_files                            median=4.603s  runs=[4.603, 4.946, 4.427, 4.916, 4.465]
+[saved] results/plans/D1_3_compacted_files.txt
+D1_3_compacted_files                          median=2.231s  runs=[2.456, 2.393, 2.231, 2.17, 2.011]
+[saved] results/07_optimization.json

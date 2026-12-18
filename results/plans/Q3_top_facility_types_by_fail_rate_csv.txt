@@ -1,0 +1,111 @@
+== Physical Plan ==
+AdaptiveSparkPlan (18)
++- == Final Plan ==
+   TakeOrderedAndProject (10)
+   +- * Filter (9)
+      +- * HashAggregate (8)
+         +- AQEShuffleRead (7)
+            +- ShuffleQueryStage (6), Statistics(sizeInBytes=47.4 KiB, rowCount=814)
+               +- Exchange (5)
+                  +- * HashAggregate (4)
+                     +- * Project (3)
+                        +- * Filter (2)
+                           +- Scan csv  (1)
++- == Initial Plan ==
+   TakeOrderedAndProject (17)
+   +- Filter (16)
+      +- HashAggregate (15)
+         +- Exchange (14)
+            +- HashAggregate (13)
+               +- Project (12)
+                  +- Filter (11)
+                     +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [2]: [facility_type#4, results#12]
+Batched: false
+Location: InMemoryFileIndex [hdfs://namenode:9000/food/raw/food_inspections.csv]
+PushedFilters: [In(results, [Fail,Pass,Pass w/ Conditions])]
+ReadSchema: struct<facility_type:string,results:string>
+
+(2) Filter [codegen id : 1]
+Input [2]: [facility_type#4, results#12]
+Condition : results#12 IN (Pass,Fail,Pass w/ Conditions)
+
+(3) Project [codegen id : 1]
+Output [2]: [results#12, upper(trim(facility_type#4, None)) AS _groupingexpression#743]
+Input [2]: [facility_type#4, results#12]
+
+(4) HashAggregate [codegen id : 1]
+Input [2]: [results#12, _groupingexpression#743]
+Keys [1]: [_groupingexpression#743]
+Functions [2]: [partial_count(1), partial_avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#744L, sum#745, count#746L]
+Results [4]: [_groupingexpression#743, count#747L, sum#748, count#749L]
+
+(5) Exchange
+Input [4]: [_groupingexpression#743, count#747L, sum#748, count#749L]
+Arguments: hashpartitioning(_groupingexpression#743, 8), ENSURE_REQUIREMENTS, [plan_id=3060]
+
+(6) ShuffleQueryStage
+Output [4]: [_groupingexpression#743, count#747L, sum#748, count#749L]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [4]: [_groupingexpression#743, count#747L, sum#748, count#749L]
+Arguments: coalesced
+
+(8) HashAggregate [codegen id : 2]
+Input [4]: [_groupingexpression#743, count#747L, sum#748, count#749L]
+Keys [1]: [_groupingexpression#743]
+Functions [2]: [count(1), avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#737L, avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)#738]
+Results [3]: [_groupingexpression#743 AS facility_type#734, count(1)#737L AS inspections#735L, round((100.0 * avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)#738), 2) AS fail_pct#736]
+
+(9) Filter [codegen id : 2]
+Input [3]: [facility_type#734, inspections#735L, fail_pct#736]
+Condition : (inspections#735L >= 500)
+
+(10) TakeOrderedAndProject
+Input [3]: [facility_type#734, inspections#735L, fail_pct#736]
+Arguments: 10, [fail_pct#736 DESC NULLS LAST, facility_type#734 ASC NULLS FIRST], [facility_type#734, inspections#735L, fail_pct#736]
+
+(11) Filter
+Input [2]: [facility_type#4, results#12]
+Condition : results#12 IN (Pass,Fail,Pass w/ Conditions)
+
+(12) Project
+Output [2]: [results#12, upper(trim(facility_type#4, None)) AS _groupingexpression#743]
+Input [2]: [facility_type#4, results#12]
+
+(13) HashAggregate
+Input [2]: [results#12, _groupingexpression#743]
+Keys [1]: [_groupingexpression#743]
+Functions [2]: [partial_count(1), partial_avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#744L, sum#745, count#746L]
+Results [4]: [_groupingexpression#743, count#747L, sum#748, count#749L]
+
+(14) Exchange
+Input [4]: [_groupingexpression#743, count#747L, sum#748, count#749L]
+Arguments: hashpartitioning(_groupingexpression#743, 8), ENSURE_REQUIREMENTS, [plan_id=3042]
+
+(15) HashAggregate
+Input [4]: [_groupingexpression#743, count#747L, sum#748, count#749L]
+Keys [1]: [_groupingexpression#743]
+Functions [2]: [count(1), avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#737L, avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)#738]
+Results [3]: [_groupingexpression#743 AS facility_type#734, count(1)#737L AS inspections#735L, round((100.0 * avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)#738), 2) AS fail_pct#736]
+
+(16) Filter
+Input [3]: [facility_type#734, inspections#735L, fail_pct#736]
+Condition : (inspections#735L >= 500)
+
+(17) TakeOrderedAndProject
+Input [3]: [facility_type#734, inspections#735L, fail_pct#736]
+Arguments: 10, [fail_pct#736 DESC NULLS LAST, facility_type#734 ASC NULLS FIRST], [facility_type#734, inspections#735L, fail_pct#736]
+
+(18) AdaptiveSparkPlan
+Output [3]: [facility_type#734, inspections#735L, fail_pct#736]
+Arguments: isFinalPlan=true
+

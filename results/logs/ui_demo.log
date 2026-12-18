@@ -1,0 +1,2 @@
+00:39:27.784 [Thread-6] WARN  org.apache.spark.sql.catalyst.util.SparkStringUtils - Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+UI ready at http://localhost:4040/SQL/ - waiting

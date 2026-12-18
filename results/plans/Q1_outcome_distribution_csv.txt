@@ -1,0 +1,100 @@
+== Physical Plan ==
+AdaptiveSparkPlan (16)
++- == Final Plan ==
+   * Sort (10)
+   +- AQEShuffleRead (9)
+      +- ShuffleQueryStage (8), Statistics(sizeInBytes=272.0 B, rowCount=7)
+         +- Exchange (7)
+            +- * HashAggregate (6)
+               +- AQEShuffleRead (5)
+                  +- ShuffleQueryStage (4), Statistics(sizeInBytes=776.0 B, rowCount=20)
+                     +- Exchange (3)
+                        +- * HashAggregate (2)
+                           +- Scan csv  (1)
++- == Initial Plan ==
+   Sort (15)
+   +- Exchange (14)
+      +- HashAggregate (13)
+         +- Exchange (12)
+            +- HashAggregate (11)
+               +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [1]: [results#12]
+Batched: false
+Location: InMemoryFileIndex [hdfs://namenode:9000/food/raw/food_inspections.csv]
+ReadSchema: struct<results:string>
+
+(2) HashAggregate [codegen id : 1]
+Input [1]: [results#12]
+Keys [1]: [results#12]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#178L]
+Results [2]: [results#12, count#179L]
+
+(3) Exchange
+Input [2]: [results#12, count#179L]
+Arguments: hashpartitioning(results#12, 8), ENSURE_REQUIREMENTS, [plan_id=506]
+
+(4) ShuffleQueryStage
+Output [2]: [results#12, count#179L]
+Arguments: 0
+
+(5) AQEShuffleRead
+Input [2]: [results#12, count#179L]
+Arguments: coalesced
+
+(6) HashAggregate [codegen id : 2]
+Input [2]: [results#12, count#179L]
+Keys [1]: [results#12]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#175L]
+Results [2]: [results#12, count(1)#175L AS inspections#174L]
+
+(7) Exchange
+Input [2]: [results#12, inspections#174L]
+Arguments: rangepartitioning(inspections#174L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=533]
+
+(8) ShuffleQueryStage
+Output [2]: [results#12, inspections#174L]
+Arguments: 1
+
+(9) AQEShuffleRead
+Input [2]: [results#12, inspections#174L]
+Arguments: coalesced
+
+(10) Sort [codegen id : 3]
+Input [2]: [results#12, inspections#174L]
+Arguments: [inspections#174L DESC NULLS LAST], true, 0
+
+(11) HashAggregate
+Input [1]: [results#12]
+Keys [1]: [results#12]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#178L]
+Results [2]: [results#12, count#179L]
+
+(12) Exchange
+Input [2]: [results#12, count#179L]
+Arguments: hashpartitioning(results#12, 8), ENSURE_REQUIREMENTS, [plan_id=489]
+
+(13) HashAggregate
+Input [2]: [results#12, count#179L]
+Keys [1]: [results#12]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#175L]
+Results [2]: [results#12, count(1)#175L AS inspections#174L]
+
+(14) Exchange
+Input [2]: [results#12, inspections#174L]
+Arguments: rangepartitioning(inspections#174L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=492]
+
+(15) Sort
+Input [2]: [results#12, inspections#174L]
+Arguments: [inspections#174L DESC NULLS LAST], true, 0
+
+(16) AdaptiveSparkPlan
+Output [2]: [results#12, inspections#174L]
+Arguments: isFinalPlan=true
+

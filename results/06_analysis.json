@@ -1,0 +1,1568 @@
+{
+  "kpi_overall": [
+    {
+      "visits": 319321,
+      "inspections": 274076,
+      "pass": 165163,
+      "pass_w_conditions": 47321,
+      "fail": 61592,
+      "pass_rate_pct": 77.53,
+      "fail_rate_pct": 22.47,
+      "pwc_rate_pct": 17.27,
+      "avg_violations": 3.75,
+      "wasted_visit_pct": 14.17,
+      "reinspection_pass_rate_pct": 90.2,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 93.08
+    }
+  ],
+  "kpi_yearly": [
+    {
+      "year": 2010,
+      "visits": 17902,
+      "inspections": 17219,
+      "pass_rate_pct": 73.87,
+      "fail_rate_pct": 26.13,
+      "pwc_rate_pct": 8.28,
+      "avg_violations": 3.14,
+      "reinspection_pass_rate_pct": 86.98,
+      "median_days_to_next": 8,
+      "wasted_visit_pct": 3.82
+    },
+    {
+      "year": 2011,
+      "visits": 18577,
+      "inspections": 17416,
+      "pass_rate_pct": 75.03,
+      "fail_rate_pct": 24.97,
+      "pwc_rate_pct": 8.7,
+      "avg_violations": 3.44,
+      "reinspection_pass_rate_pct": 89.48,
+      "median_days_to_next": 8,
+      "wasted_visit_pct": 6.25
+    },
+    {
+      "year": 2012,
+      "visits": 18812,
+      "inspections": 15974,
+      "pass_rate_pct": 77.21,
+      "fail_rate_pct": 22.79,
+      "pwc_rate_pct": 9.58,
+      "avg_violations": 3.56,
+      "reinspection_pass_rate_pct": 91.41,
+      "median_days_to_next": 8,
+      "wasted_visit_pct": 15.09
+    },
+    {
+      "year": 2013,
+      "visits": 20832,
+      "inspections": 17038,
+      "pass_rate_pct": 80.34,
+      "fail_rate_pct": 19.66,
+      "pwc_rate_pct": 10.3,
+      "avg_violations": 3.43,
+      "reinspection_pass_rate_pct": 93.66,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 18.21
+    },
+    {
+      "year": 2014,
+      "visits": 21507,
+      "inspections": 18597,
+      "pass_rate_pct": 80.0,
+      "fail_rate_pct": 20.0,
+      "pwc_rate_pct": 12.42,
+      "avg_violations": 3.59,
+      "reinspection_pass_rate_pct": 93.41,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 13.53
+    },
+    {
+      "year": 2015,
+      "visits": 20859,
+      "inspections": 17846,
+      "pass_rate_pct": 79.79,
+      "fail_rate_pct": 20.21,
+      "pwc_rate_pct": 12.09,
+      "avg_violations": 3.62,
+      "reinspection_pass_rate_pct": 93.29,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 14.44
+    },
+    {
+      "year": 2016,
+      "visits": 22781,
+      "inspections": 19828,
+      "pass_rate_pct": 78.33,
+      "fail_rate_pct": 21.67,
+      "pwc_rate_pct": 13.28,
+      "avg_violations": 3.41,
+      "reinspection_pass_rate_pct": 93.11,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 12.96
+    },
+    {
+      "year": 2017,
+      "visits": 21553,
+      "inspections": 18468,
+      "pass_rate_pct": 77.69,
+      "fail_rate_pct": 22.31,
+      "pwc_rate_pct": 11.58,
+      "avg_violations": 3.33,
+      "reinspection_pass_rate_pct": 92.34,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 14.31
+    },
+    {
+      "year": 2018,
+      "visits": 17180,
+      "inspections": 14838,
+      "pass_rate_pct": 77.64,
+      "fail_rate_pct": 22.36,
+      "pwc_rate_pct": 34.78,
+      "avg_violations": 4.41,
+      "reinspection_pass_rate_pct": 89.47,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 13.63
+    },
+    {
+      "year": 2019,
+      "visits": 19044,
+      "inspections": 16120,
+      "pass_rate_pct": 77.59,
+      "fail_rate_pct": 22.41,
+      "pwc_rate_pct": 49.26,
+      "avg_violations": 5.5,
+      "reinspection_pass_rate_pct": 89.16,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 15.35
+    },
+    {
+      "year": 2020,
+      "visits": 15121,
+      "inspections": 12600,
+      "pass_rate_pct": 76.71,
+      "fail_rate_pct": 23.29,
+      "pwc_rate_pct": 31.18,
+      "avg_violations": 4.32,
+      "reinspection_pass_rate_pct": 88.32,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 16.67
+    },
+    {
+      "year": 2021,
+      "visits": 15868,
+      "inspections": 13139,
+      "pass_rate_pct": 76.9,
+      "fail_rate_pct": 23.1,
+      "pwc_rate_pct": 24.24,
+      "avg_violations": 4.11,
+      "reinspection_pass_rate_pct": 89.19,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 17.2
+    },
+    {
+      "year": 2022,
+      "visits": 16933,
+      "inspections": 14284,
+      "pass_rate_pct": 75.13,
+      "fail_rate_pct": 24.87,
+      "pwc_rate_pct": 17.52,
+      "avg_violations": 3.81,
+      "reinspection_pass_rate_pct": 86.93,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 15.64
+    },
+    {
+      "year": 2023,
+      "visits": 18259,
+      "inspections": 15413,
+      "pass_rate_pct": 75.12,
+      "fail_rate_pct": 24.88,
+      "pwc_rate_pct": 15.27,
+      "avg_violations": 3.88,
+      "reinspection_pass_rate_pct": 86.86,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 15.59
+    },
+    {
+      "year": 2024,
+      "visits": 19227,
+      "inspections": 15995,
+      "pass_rate_pct": 78.24,
+      "fail_rate_pct": 21.76,
+      "pwc_rate_pct": 16.29,
+      "avg_violations": 3.76,
+      "reinspection_pass_rate_pct": 89.23,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 16.81
+    },
+    {
+      "year": 2025,
+      "visits": 19202,
+      "inspections": 16058,
+      "pass_rate_pct": 78.88,
+      "fail_rate_pct": 21.12,
+      "pwc_rate_pct": 14.2,
+      "avg_violations": 3.53,
+      "reinspection_pass_rate_pct": 89.57,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 16.37
+    },
+    {
+      "year": 2026,
+      "visits": 15664,
+      "inspections": 13243,
+      "pass_rate_pct": 78.48,
+      "fail_rate_pct": 21.52,
+      "pwc_rate_pct": 14.31,
+      "avg_violations": 3.35,
+      "reinspection_pass_rate_pct": 89.24,
+      "median_days_to_next": 7,
+      "wasted_visit_pct": 15.46
+    }
+  ],
+  "followup_after_fail": [
+    {
+      "inspection_year": 2010,
+      "fails": 4476,
+      "with_next_visit": 4144,
+      "median_days_to_next": 8,
+      "next_within_30d_pct": 83.76,
+      "next_visit_pass_pct": 81.53
+    },
+    {
+      "inspection_year": 2011,
+      "fails": 4329,
+      "with_next_visit": 4265,
+      "median_days_to_next": 8,
+      "next_within_30d_pct": 89.19,
+      "next_visit_pass_pct": 84.55
+    },
+    {
+      "inspection_year": 2012,
+      "fails": 3614,
+      "with_next_visit": 3571,
+      "median_days_to_next": 8,
+      "next_within_30d_pct": 91.26,
+      "next_visit_pass_pct": 88.34
+    },
+    {
+      "inspection_year": 2013,
+      "fails": 3339,
+      "with_next_visit": 3319,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 93.07,
+      "next_visit_pass_pct": 91.32
+    },
+    {
+      "inspection_year": 2014,
+      "fails": 3708,
+      "with_next_visit": 3684,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 93.13,
+      "next_visit_pass_pct": 90.94
+    },
+    {
+      "inspection_year": 2015,
+      "fails": 3597,
+      "with_next_visit": 3588,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 94.76,
+      "next_visit_pass_pct": 92.14
+    },
+    {
+      "inspection_year": 2016,
+      "fails": 4284,
+      "with_next_visit": 4270,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 95.9,
+      "next_visit_pass_pct": 91.93
+    },
+    {
+      "inspection_year": 2017,
+      "fails": 4111,
+      "with_next_visit": 4096,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 95.24,
+      "next_visit_pass_pct": 91.24
+    },
+    {
+      "inspection_year": 2018,
+      "fails": 3315,
+      "with_next_visit": 3292,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 94.38,
+      "next_visit_pass_pct": 88.13
+    },
+    {
+      "inspection_year": 2019,
+      "fails": 3601,
+      "with_next_visit": 3586,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 93.95,
+      "next_visit_pass_pct": 88.57
+    },
+    {
+      "inspection_year": 2020,
+      "fails": 2927,
+      "with_next_visit": 2920,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 91.95,
+      "next_visit_pass_pct": 87.48
+    },
+    {
+      "inspection_year": 2021,
+      "fails": 3027,
+      "with_next_visit": 3017,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 93.17,
+      "next_visit_pass_pct": 88.29
+    },
+    {
+      "inspection_year": 2022,
+      "fails": 3541,
+      "with_next_visit": 3535,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 93.38,
+      "next_visit_pass_pct": 85.43
+    },
+    {
+      "inspection_year": 2023,
+      "fails": 3818,
+      "with_next_visit": 3807,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 94.56,
+      "next_visit_pass_pct": 86.09
+    },
+    {
+      "inspection_year": 2024,
+      "fails": 3464,
+      "with_next_visit": 3458,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 95.78,
+      "next_visit_pass_pct": 88.43
+    },
+    {
+      "inspection_year": 2025,
+      "fails": 3377,
+      "with_next_visit": 3359,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 94.16,
+      "next_visit_pass_pct": 88.37
+    },
+    {
+      "inspection_year": 2026,
+      "fails": 2831,
+      "with_next_visit": 2702,
+      "median_days_to_next": 7,
+      "next_within_30d_pct": 96.93,
+      "next_visit_pass_pct": 88.73
+    }
+  ],
+  "outcomes_by_risk": [
+    {
+      "risk": "Risk 1 (High)",
+      "inspections": 208681,
+      "pass_pct": 60.49,
+      "pwc_pct": 17.64,
+      "fail_pct": 21.87
+    },
+    {
+      "risk": "Risk 2 (Medium)",
+      "inspections": 47572,
+      "pass_pct": 59.72,
+      "pwc_pct": 17.68,
+      "fail_pct": 22.6
+    },
+    {
+      "risk": "Risk 3 (Low)",
+      "inspections": 17781,
+      "pass_pct": 59.13,
+      "pwc_pct": 11.8,
+      "fail_pct": 29.06
+    },
+    {
+      "risk": "Unknown",
+      "inspections": 42,
+      "pass_pct": 35.71,
+      "pwc_pct": 0.0,
+      "fail_pct": 64.29
+    }
+  ],
+  "fail_rate_by_risk_and_era": [
+    {
+      "period": "2010-2017",
+      "risk": "Risk 1 (High)",
+      "inspections": 103371,
+      "fail_pct": 21.08,
+      "pwc_pct": 11.38
+    },
+    {
+      "period": "2010-2017",
+      "risk": "Risk 2 (Medium)",
+      "inspections": 27987,
+      "fail_pct": 22.76,
+      "pwc_pct": 11.63
+    },
+    {
+      "period": "2010-2017",
+      "risk": "Risk 3 (Low)",
+      "inspections": 10990,
+      "fail_pct": 30.94,
+      "pwc_pct": 4.09
+    },
+    {
+      "period": "2019-2026",
+      "risk": "Risk 1 (High)",
+      "inspections": 93445,
+      "fail_pct": 22.74,
+      "pwc_pct": 22.35
+    },
+    {
+      "period": "2019-2026",
+      "risk": "Risk 2 (Medium)",
+      "inspections": 17353,
+      "fail_pct": 22.47,
+      "pwc_pct": 25.08
+    },
+    {
+      "period": "2019-2026",
+      "risk": "Risk 3 (Low)",
+      "inspections": 6050,
+      "fail_pct": 25.47,
+      "pwc_pct": 24.03
+    }
+  ],
+  "outcomes_by_facility": [
+    {
+      "facility_group": "BAR / LIQUOR",
+      "inspections": 1726,
+      "establishments": 911,
+      "pass_rate_pct": 63.5,
+      "pwc_rate_pct": 11.36,
+      "fail_rate_pct": 36.5,
+      "avg_violations": 2.86
+    },
+    {
+      "facility_group": "MOBILE FOOD",
+      "inspections": 2390,
+      "establishments": 997,
+      "pass_rate_pct": 72.8,
+      "pwc_rate_pct": 9.87,
+      "fail_rate_pct": 27.2,
+      "avg_violations": 1.53
+    },
+    {
+      "facility_group": "GROCERY / MARKET",
+      "inspections": 33457,
+      "establishments": 8324,
+      "pass_rate_pct": 73.87,
+      "pwc_rate_pct": 16.63,
+      "fail_rate_pct": 26.13,
+      "avg_violations": 3.97
+    },
+    {
+      "facility_group": "OTHER",
+      "inspections": 3062,
+      "establishments": 940,
+      "pass_rate_pct": 74.1,
+      "pwc_rate_pct": 13.59,
+      "fail_rate_pct": 25.9,
+      "avg_violations": 2.8
+    },
+    {
+      "facility_group": "BAKERY",
+      "inspections": 3968,
+      "establishments": 668,
+      "pass_rate_pct": 75.4,
+      "pwc_rate_pct": 16.05,
+      "fail_rate_pct": 24.6,
+      "avg_violations": 4.28
+    },
+    {
+      "facility_group": "SCHOOL",
+      "inspections": 19789,
+      "establishments": 1356,
+      "pass_rate_pct": 77.67,
+      "pwc_rate_pct": 9.42,
+      "fail_rate_pct": 22.33,
+      "avg_violations": 2.82
+    },
+    {
+      "facility_group": "RESTAURANT",
+      "inspections": 186493,
+      "establishments": 28149,
+      "pass_rate_pct": 78.25,
+      "pwc_rate_pct": 19.09,
+      "fail_rate_pct": 21.75,
+      "avg_violations": 3.99
+    },
+    {
+      "facility_group": "DAYCARE / CHILDREN",
+      "inspections": 15301,
+      "establishments": 2346,
+      "pass_rate_pct": 80.2,
+      "pwc_rate_pct": 10.98,
+      "fail_rate_pct": 19.8,
+      "avg_violations": 2.52
+    },
+    {
+      "facility_group": "HEALTH CARE / SENIOR",
+      "inspections": 4724,
+      "establishments": 873,
+      "pass_rate_pct": 80.4,
+      "pwc_rate_pct": 15.54,
+      "fail_rate_pct": 19.6,
+      "avg_violations": 3.07
+    },
+    {
+      "facility_group": "CATERING / SHARED KITCHEN",
+      "inspections": 2422,
+      "establishments": 477,
+      "pass_rate_pct": 80.68,
+      "pwc_rate_pct": 14.49,
+      "fail_rate_pct": 19.32,
+      "avg_violations": 3.16
+    }
+  ],
+  "outcomes_by_inspection_type": [
+    {
+      "inspection_category": "LICENSE",
+      "is_reinspection": false,
+      "inspections": 38190,
+      "pass_rate_pct": 65.64,
+      "pwc_rate_pct": 10.24,
+      "fail_rate_pct": 34.36,
+      "avg_violations": 2.88
+    },
+    {
+      "inspection_category": "COMPLAINT",
+      "is_reinspection": false,
+      "inspections": 38262,
+      "pass_rate_pct": 70.02,
+      "pwc_rate_pct": 21.16,
+      "fail_rate_pct": 29.98,
+      "avg_violations": 4.82
+    },
+    {
+      "inspection_category": "SUSPECTED FOOD POISONING",
+      "is_reinspection": false,
+      "inspections": 1013,
+      "pass_rate_pct": 73.84,
+      "pwc_rate_pct": 30.9,
+      "fail_rate_pct": 26.16,
+      "avg_violations": 5.25
+    },
+    {
+      "inspection_category": "CANVASS",
+      "is_reinspection": false,
+      "inspections": 133296,
+      "pass_rate_pct": 77.33,
+      "pwc_rate_pct": 20.49,
+      "fail_rate_pct": 22.67,
+      "avg_violations": 4.27
+    },
+    {
+      "inspection_category": "OTHER",
+      "is_reinspection": false,
+      "inspections": 1618,
+      "pass_rate_pct": 81.27,
+      "pwc_rate_pct": 24.1,
+      "fail_rate_pct": 18.73,
+      "avg_violations": 2.43
+    },
+    {
+      "inspection_category": "CONSULTATION",
+      "is_reinspection": false,
+      "inspections": 639,
+      "pass_rate_pct": 82.32,
+      "pwc_rate_pct": 19.41,
+      "fail_rate_pct": 17.68,
+      "avg_violations": 2.37
+    },
+    {
+      "inspection_category": "COMPLAINT",
+      "is_reinspection": true,
+      "inspections": 12660,
+      "pass_rate_pct": 88.42,
+      "pwc_rate_pct": 12.38,
+      "fail_rate_pct": 11.58,
+      "avg_violations": 3.03
+    },
+    {
+      "inspection_category": "LICENSE",
+      "is_reinspection": true,
+      "inspections": 12803,
+      "pass_rate_pct": 89.17,
+      "pwc_rate_pct": 10.6,
+      "fail_rate_pct": 10.83,
+      "avg_violations": 1.51
+    },
+    {
+      "inspection_category": "CANVASS",
+      "is_reinspection": true,
+      "inspections": 35089,
+      "pass_rate_pct": 91.2,
+      "pwc_rate_pct": 12.06,
+      "fail_rate_pct": 8.8,
+      "avg_violations": 2.68
+    }
+  ],
+  "zip_highest_fail_rate": [
+    {
+      "zip": "60619",
+      "inspections": 5379,
+      "establishments": 1027,
+      "fail_rate_pct": 29.75,
+      "pwc_rate_pct": 14.26,
+      "lat": 41.74839,
+      "lon": -87.60909
+    },
+    {
+      "zip": "60628",
+      "inspections": 4908,
+      "establishments": 850,
+      "fail_rate_pct": 28.36,
+      "pwc_rate_pct": 15.51,
+      "lat": 41.69595,
+      "lon": -87.62704
+    },
+    {
+      "zip": "60620",
+      "inspections": 5214,
+      "establishments": 885,
+      "fail_rate_pct": 28.27,
+      "pwc_rate_pct": 15.02,
+      "lat": 41.74363,
+      "lon": -87.65282
+    },
+    {
+      "zip": "60651",
+      "inspections": 3822,
+      "establishments": 897,
+      "fail_rate_pct": 28.23,
+      "pwc_rate_pct": 14.29,
+      "lat": 41.89958,
+      "lon": -87.73915
+    },
+    {
+      "zip": "60636",
+      "inspections": 3112,
+      "establishments": 643,
+      "fail_rate_pct": 27.92,
+      "pwc_rate_pct": 13.24,
+      "lat": 41.77564,
+      "lon": -87.67006
+    },
+    {
+      "zip": "60621",
+      "inspections": 2353,
+      "establishments": 497,
+      "fail_rate_pct": 27.71,
+      "pwc_rate_pct": 12.75,
+      "lat": 41.77422,
+      "lon": -87.64126
+    },
+    {
+      "zip": "60644",
+      "inspections": 3300,
+      "establishments": 642,
+      "fail_rate_pct": 27.18,
+      "pwc_rate_pct": 13.85,
+      "lat": 41.88016,
+      "lon": -87.75706
+    },
+    {
+      "zip": "60624",
+      "inspections": 2879,
+      "establishments": 591,
+      "fail_rate_pct": 27.09,
+      "pwc_rate_pct": 13.93,
+      "lat": 41.87651,
+      "lon": -87.72169
+    },
+    {
+      "zip": "60639",
+      "inspections": 7252,
+      "establishments": 1373,
+      "fail_rate_pct": 26.6,
+      "pwc_rate_pct": 17.87,
+      "lat": 41.92095,
+      "lon": -87.7545
+    },
+    {
+      "zip": "60623",
+      "inspections": 6383,
+      "establishments": 1190,
+      "fail_rate_pct": 26.43,
+      "pwc_rate_pct": 14.57,
+      "lat": 41.84801,
+      "lon": -87.71542
+    }
+  ],
+  "zip_lowest_fail_rate": [
+    {
+      "zip": "60666",
+      "inspections": 3882,
+      "establishments": 439,
+      "fail_rate_pct": 12.55,
+      "pwc_rate_pct": 19.06,
+      "lat": 42.00834,
+      "lon": -87.90684
+    },
+    {
+      "zip": "60606",
+      "inspections": 4285,
+      "establishments": 847,
+      "fail_rate_pct": 14.19,
+      "pwc_rate_pct": 21.56,
+      "lat": 41.88151,
+      "lon": -87.63601
+    },
+    {
+      "zip": "60638",
+      "inspections": 3804,
+      "establishments": 576,
+      "fail_rate_pct": 14.56,
+      "pwc_rate_pct": 12.75,
+      "lat": 41.78922,
+      "lon": -87.76362
+    },
+    {
+      "zip": "60601",
+      "inspections": 4642,
+      "establishments": 808,
+      "fail_rate_pct": 15.1,
+      "pwc_rate_pct": 17.47,
+      "lat": 41.88584,
+      "lon": -87.62552
+    },
+    {
+      "zip": "60604",
+      "inspections": 1677,
+      "establishments": 302,
+      "fail_rate_pct": 15.5,
+      "pwc_rate_pct": 18.43,
+      "lat": 41.87819,
+      "lon": -87.62854
+    }
+  ],
+  "zip_spread": [
+    {
+      "zips": 57,
+      "min_fail_pct": 12.55,
+      "median_fail_pct": 22.74,
+      "max_fail_pct": 29.75
+    }
+  ],
+  "zip_all": [
+    {
+      "zip": "60601",
+      "inspections": 4642,
+      "fail_rate_pct": 15.1,
+      "lat": 41.88584,
+      "lon": -87.62552
+    },
+    {
+      "zip": "60602",
+      "inspections": 2036,
+      "fail_rate_pct": 18.12,
+      "lat": 41.88284,
+      "lon": -87.62906
+    },
+    {
+      "zip": "60603",
+      "inspections": 2589,
+      "fail_rate_pct": 17.27,
+      "lat": 41.88056,
+      "lon": -87.62817
+    },
+    {
+      "zip": "60604",
+      "inspections": 1677,
+      "fail_rate_pct": 15.5,
+      "lat": 41.87819,
+      "lon": -87.62854
+    },
+    {
+      "zip": "60605",
+      "inspections": 4319,
+      "fail_rate_pct": 20.98,
+      "lat": 41.87061,
+      "lon": -87.62628
+    },
+    {
+      "zip": "60606",
+      "inspections": 4285,
+      "fail_rate_pct": 14.19,
+      "lat": 41.88151,
+      "lon": -87.63601
+    },
+    {
+      "zip": "60607",
+      "inspections": 7758,
+      "fail_rate_pct": 21.44,
+      "lat": 41.87757,
+      "lon": -87.65242
+    },
+    {
+      "zip": "60608",
+      "inspections": 8369,
+      "fail_rate_pct": 24.05,
+      "lat": 41.85098,
+      "lon": -87.66743
+    },
+    {
+      "zip": "60609",
+      "inspections": 5794,
+      "fail_rate_pct": 22.54,
+      "lat": 41.81161,
+      "lon": -87.65951
+    },
+    {
+      "zip": "60610",
+      "inspections": 5596,
+      "fail_rate_pct": 19.59,
+      "lat": 41.90333,
+      "lon": -87.63384
+    },
+    {
+      "zip": "60611",
+      "inspections": 8995,
+      "fail_rate_pct": 17.33,
+      "lat": 41.8944,
+      "lon": -87.6225
+    },
+    {
+      "zip": "60612",
+      "inspections": 4569,
+      "fail_rate_pct": 22.74,
+      "lat": 41.87899,
+      "lon": -87.68716
+    },
+    {
+      "zip": "60613",
+      "inspections": 6048,
+      "fail_rate_pct": 20.93,
+      "lat": 41.95322,
+      "lon": -87.66154
+    },
+    {
+      "zip": "60614",
+      "inspections": 9935,
+      "fail_rate_pct": 23.34,
+      "lat": 41.92413,
+      "lon": -87.6504
+    },
+    {
+      "zip": "60615",
+      "inspections": 3263,
+      "fail_rate_pct": 25.74,
+      "lat": 41.80004,
+      "lon": -87.59758
+    },
+    {
+      "zip": "60616",
+      "inspections": 7205,
+      "fail_rate_pct": 23.87,
+      "lat": 41.84761,
+      "lon": -87.63064
+    },
+    {
+      "zip": "60617",
+      "inspections": 5500,
+      "fail_rate_pct": 25.76,
+      "lat": 41.72544,
+      "lon": -87.55941
+    },
+    {
+      "zip": "60618",
+      "inspections": 8367,
+      "fail_rate_pct": 18.85,
+      "lat": 41.94886,
+      "lon": -87.7016
+    },
+    {
+      "zip": "60619",
+      "inspections": 5379,
+      "fail_rate_pct": 29.75,
+      "lat": 41.74839,
+      "lon": -87.60909
+    },
+    {
+      "zip": "60620",
+      "inspections": 5214,
+      "fail_rate_pct": 28.27,
+      "lat": 41.74363,
+      "lon": -87.65282
+    },
+    {
+      "zip": "60621",
+      "inspections": 2353,
+      "fail_rate_pct": 27.71,
+      "lat": 41.77422,
+      "lon": -87.64126
+    },
+    {
+      "zip": "60622",
+      "inspections": 8306,
+      "fail_rate_pct": 23.27,
+      "lat": 41.90261,
+      "lon": -87.67758
+    },
+    {
+      "zip": "60623",
+      "inspections": 6383,
+      "fail_rate_pct": 26.43,
+      "lat": 41.84801,
+      "lon": -87.71542
+    },
+    {
+      "zip": "60624",
+      "inspections": 2879,
+      "fail_rate_pct": 27.09,
+      "lat": 41.87651,
+      "lon": -87.72169
+    },
+    {
+      "zip": "60625",
+      "inspections": 7476,
+      "fail_rate_pct": 25.28,
+      "lat": 41.96992,
+      "lon": -87.70066
+    },
+    {
+      "zip": "60626",
+      "inspections": 4104,
+      "fail_rate_pct": 24.61,
+      "lat": 42.00945,
+      "lon": -87.66957
+    },
+    {
+      "zip": "60628",
+      "inspections": 4908,
+      "fail_rate_pct": 28.36,
+      "lat": 41.69595,
+      "lon": -87.62704
+    },
+    {
+      "zip": "60629",
+      "inspections": 5292,
+      "fail_rate_pct": 21.45,
+      "lat": 41.77816,
+      "lon": -87.71015
+    },
+    {
+      "zip": "60630",
+      "inspections": 3822,
+      "fail_rate_pct": 22.63,
+      "lat": 41.97059,
+      "lon": -87.75358
+    },
+    {
+      "zip": "60631",
+      "inspections": 2073,
+      "fail_rate_pct": 19.83,
+      "lat": 41.99699,
+      "lon": -87.81356
+    },
+    {
+      "zip": "60632",
+      "inspections": 6684,
+      "fail_rate_pct": 23.38,
+      "lat": 41.80705,
+      "lon": -87.70942
+    },
+    {
+      "zip": "60633",
+      "inspections": 516,
+      "fail_rate_pct": 25.0,
+      "lat": 41.6539,
+      "lon": -87.54827
+    },
+    {
+      "zip": "60634",
+      "inspections": 5384,
+      "fail_rate_pct": 18.7,
+      "lat": 41.94559,
+      "lon": -87.78664
+    },
+    {
+      "zip": "60636",
+      "inspections": 3112,
+      "fail_rate_pct": 27.92,
+      "lat": 41.77564,
+      "lon": -87.67006
+    },
+    {
+      "zip": "60637",
+      "inspections": 3306,
+      "fail_rate_pct": 26.19,
+      "lat": 41.78381,
+      "lon": -87.60428
+    },
+    {
+      "zip": "60638",
+      "inspections": 3804,
+      "fail_rate_pct": 14.56,
+      "lat": 41.78922,
+      "lon": -87.76362
+    },
+    {
+      "zip": "60639",
+      "inspections": 7252,
+      "fail_rate_pct": 26.6,
+      "lat": 41.92095,
+      "lon": -87.7545
+    },
+    {
+      "zip": "60640",
+      "inspections": 7260,
+      "fail_rate_pct": 23.58,
+      "lat": 41.972,
+      "lon": -87.66217
+    },
+    {
+      "zip": "60641",
+      "inspections": 4804,
+      "fail_rate_pct": 20.34,
+      "lat": 41.9482,
+      "lon": -87.74321
+    },
+    {
+      "zip": "60642",
+      "inspections": 3498,
+      "fail_rate_pct": 21.73,
+      "lat": 41.89941,
+      "lon": -87.65768
+    },
+    {
+      "zip": "60643",
+      "inspections": 3950,
+      "fail_rate_pct": 22.0,
+      "lat": 41.70288,
+      "lon": -87.66763
+    },
+    {
+      "zip": "60644",
+      "inspections": 3300,
+      "fail_rate_pct": 27.18,
+      "lat": 41.88016,
+      "lon": -87.75706
+    },
+    {
+      "zip": "60645",
+      "inspections": 1874,
+      "fail_rate_pct": 25.24,
+      "lat": 42.01004,
+      "lon": -87.69182
+    },
+    {
+      "zip": "60646",
+      "inspections": 1953,
+      "fail_rate_pct": 18.74,
+      "lat": 41.99253,
+      "lon": -87.76697
+    },
+    {
+      "zip": "60647",
+      "inspections": 9715,
+      "fail_rate_pct": 23.72,
+      "lat": 41.92044,
+      "lon": -87.69872
+    },
+    {
+      "zip": "60649",
+      "inspections": 3277,
+      "fail_rate_pct": 24.38,
+      "lat": 41.7612,
+      "lon": -87.57316
+    },
+    {
+      "zip": "60651",
+      "inspections": 3822,
+      "fail_rate_pct": 28.23,
+      "lat": 41.89958,
+      "lon": -87.73915
+    },
+    {
+      "zip": "60652",
+      "inspections": 2420,
+      "fail_rate_pct": 16.98,
+      "lat": 41.74609,
+      "lon": -87.71742
+    },
+    {
+      "zip": "60653",
+      "inspections": 2447,
+      "fail_rate_pct": 23.87,
+      "lat": 41.81499,
+      "lon": -87.61173
+    },
+    {
+      "zip": "60654",
+      "inspections": 6210,
+      "fail_rate_pct": 17.52,
+      "lat": 41.89164,
+      "lon": -87.63309
+    },
+    {
+      "zip": "60655",
+      "inspections": 1223,
+      "fail_rate_pct": 17.42,
+      "lat": 41.69703,
+      "lon": -87.70383
+    },
+    {
+      "zip": "60656",
+      "inspections": 1090,
+      "fail_rate_pct": 20.73,
+      "lat": 41.97441,
+      "lon": -87.81967
+    },
+    {
+      "zip": "60657",
+      "inspections": 9051,
+      "fail_rate_pct": 22.41,
+      "lat": 41.93975,
+      "lon": -87.65397
+    },
+    {
+      "zip": "60659",
+      "inspections": 5424,
+      "fail_rate_pct": 25.52,
+      "lat": 41.99355,
+      "lon": -87.69913
+    },
+    {
+      "zip": "60660",
+      "inspections": 4042,
+      "fail_rate_pct": 24.72,
+      "lat": 41.99128,
+      "lon": -87.66392
+    },
+    {
+      "zip": "60661",
+      "inspections": 3658,
+      "fail_rate_pct": 16.76,
+      "lat": 41.8821,
+      "lon": -87.6427
+    },
+    {
+      "zip": "60666",
+      "inspections": 3882,
+      "fail_rate_pct": 12.55,
+      "lat": 42.00834,
+      "lon": -87.90684
+    },
+    {
+      "zip": "60707",
+      "inspections": 1475,
+      "fail_rate_pct": 23.8,
+      "lat": 41.92071,
+      "lon": -87.79814
+    }
+  ],
+  "fail_rate_by_month": [
+    {
+      "month": 1,
+      "inspections": 21660,
+      "fail_pct": 22.4
+    },
+    {
+      "month": 2,
+      "inspections": 20437,
+      "fail_pct": 22.51
+    },
+    {
+      "month": 3,
+      "inspections": 24517,
+      "fail_pct": 22.03
+    },
+    {
+      "month": 4,
+      "inspections": 24176,
+      "fail_pct": 22.38
+    },
+    {
+      "month": 5,
+      "inspections": 25326,
+      "fail_pct": 21.9
+    },
+    {
+      "month": 6,
+      "inspections": 24679,
+      "fail_pct": 22.77
+    },
+    {
+      "month": 7,
+      "inspections": 20821,
+      "fail_pct": 23.3
+    },
+    {
+      "month": 8,
+      "inspections": 24035,
+      "fail_pct": 24.01
+    },
+    {
+      "month": 9,
+      "inspections": 24202,
+      "fail_pct": 23.47
+    },
+    {
+      "month": 10,
+      "inspections": 24764,
+      "fail_pct": 22.88
+    },
+    {
+      "month": 11,
+      "inspections": 20901,
+      "fail_pct": 21.44
+    },
+    {
+      "month": 12,
+      "inspections": 18558,
+      "fail_pct": 20.02
+    }
+  ],
+  "top_violations_old_code": [
+    {
+      "code": 34,
+      "description": "FLOORS: CONSTRUCTED PER CODE, CLEANED, GOOD REPAIR, COVING INSTALLED, ",
+      "citations": 71362,
+      "share_of_inspections_pct": 46.69,
+      "fail_rate_when_cited_pct": 27.14
+    },
+    {
+      "code": 35,
+      "description": "WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER CODE: GOOD REPAIR,",
+      "citations": 64389,
+      "share_of_inspections_pct": 42.03,
+      "fail_rate_when_cited_pct": 28.35
+    },
+    {
+      "code": 33,
+      "description": "FOOD AND NON-FOOD CONTACT EQUIPMENT UTENSILS CLEAN, FREE OF ABRASIVE D",
+      "citations": 62522,
+      "share_of_inspections_pct": 40.95,
+      "fail_rate_when_cited_pct": 26.3
+    },
+    {
+      "code": 32,
+      "description": "FOOD AND NON-FOOD CONTACT SURFACES PROPERLY DESIGNED, CONSTRUCTED AND ",
+      "citations": 54493,
+      "share_of_inspections_pct": 35.02,
+      "fail_rate_when_cited_pct": 27.56
+    },
+    {
+      "code": 38,
+      "description": "VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PLUMBING: INSTALL",
+      "citations": 53830,
+      "share_of_inspections_pct": 34.97,
+      "fail_rate_when_cited_pct": 28.85
+    },
+    {
+      "code": 41,
+      "description": "PREMISES MAINTAINED FREE OF LITTER, UNNECESSARY ARTICLES, CLEANING  EQ",
+      "citations": 33072,
+      "share_of_inspections_pct": 21.82,
+      "fail_rate_when_cited_pct": 32.25
+    },
+    {
+      "code": 36,
+      "description": "LIGHTING: REQUIRED MINIMUM FOOT-CANDLES OF LIGHT PROVIDED, FIXTURES SH",
+      "citations": 25458,
+      "share_of_inspections_pct": 16.85,
+      "fail_rate_when_cited_pct": 30.39
+    },
+    {
+      "code": 18,
+      "description": "NO EVIDENCE OF RODENT OR INSECT OUTER OPENINGS PROTECTED/RODENT PROOFE",
+      "citations": 16763,
+      "share_of_inspections_pct": 11.11,
+      "fail_rate_when_cited_pct": 98.02
+    },
+    {
+      "code": 30,
+      "description": "FOOD IN ORIGINAL CONTAINER, PROPERLY LABELED: CUSTOMER ADVISORY POSTED",
+      "citations": 16198,
+      "share_of_inspections_pct": 10.72,
+      "fail_rate_when_cited_pct": 26.03
+    },
+    {
+      "code": 40,
+      "description": "REFRIGERATION AND METAL STEM THERMOMETERS PROVIDED AND CONSPICUOUS",
+      "citations": 14878,
+      "share_of_inspections_pct": 9.87,
+      "fail_rate_when_cited_pct": 31.1
+    }
+  ],
+  "top_violations_new_code": [
+    {
+      "code": 55,
+      "description": "PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+      "citations": 86653,
+      "share_of_inspections_pct": 47.25,
+      "fail_rate_when_cited_pct": 32.67
+    },
+    {
+      "code": 47,
+      "description": "FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DESIGNED, CONSTRU",
+      "citations": 39904,
+      "share_of_inspections_pct": 24.97,
+      "fail_rate_when_cited_pct": 31.78
+    },
+    {
+      "code": 49,
+      "description": "NON-FOOD/FOOD CONTACT SURFACES CLEAN",
+      "citations": 31486,
+      "share_of_inspections_pct": 23.64,
+      "fail_rate_when_cited_pct": 33.72
+    },
+    {
+      "code": 10,
+      "description": "ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE",
+      "citations": 28962,
+      "share_of_inspections_pct": 18.71,
+      "fail_rate_when_cited_pct": 51.57
+    },
+    {
+      "code": 51,
+      "description": "PLUMBING INSTALLED; PROPER BACKFLOW DEVICES",
+      "citations": 28937,
+      "share_of_inspections_pct": 21.64,
+      "fail_rate_when_cited_pct": 32.59
+    },
+    {
+      "code": 56,
+      "description": "ADEQUATE VENTILATION & LIGHTING; DESIGNATED AREAS USED",
+      "citations": 25135,
+      "share_of_inspections_pct": 17.85,
+      "fail_rate_when_cited_pct": 32.97
+    },
+    {
+      "code": 38,
+      "description": "INSECTS, RODENTS, & ANIMALS NOT PRESENT",
+      "citations": 24071,
+      "share_of_inspections_pct": 16.81,
+      "fail_rate_when_cited_pct": 68.38
+    },
+    {
+      "code": 58,
+      "description": "ALLERGEN TRAINING AS REQUIRED",
+      "citations": 20633,
+      "share_of_inspections_pct": 16.72,
+      "fail_rate_when_cited_pct": 28.88
+    },
+    {
+      "code": 5,
+      "description": "PROCEDURES FOR RESPONDING TO VOMITING AND DIARRHEAL EVENTS",
+      "citations": 19342,
+      "share_of_inspections_pct": 15.67,
+      "fail_rate_when_cited_pct": 34.39
+    },
+    {
+      "code": 3,
+      "description": "MANAGEMENT, FOOD EMPLOYEE AND CONDITIONAL EMPLOYEE; KNOWLEDGE, RESPONS",
+      "citations": 18538,
+      "share_of_inspections_pct": 15.02,
+      "fail_rate_when_cited_pct": 35.31
+    }
+  ],
+  "fail_drivers_new_code": [
+    {
+      "code": 60,
+      "description": "PREVIOUS CORE VIOLATION CORRECTED",
+      "citations": 6660,
+      "fail_rate_when_cited_pct": 76.07
+    },
+    {
+      "code": 48,
+      "description": "WAREWASHING FACILITIES: INSTALLED, MAINTAINED & USED; TEST STRIPS",
+      "citations": 9134,
+      "fail_rate_when_cited_pct": 68.72
+    },
+    {
+      "code": 38,
+      "description": "INSECTS, RODENTS, & ANIMALS NOT PRESENT",
+      "citations": 24071,
+      "fail_rate_when_cited_pct": 68.38
+    },
+    {
+      "code": 54,
+      "description": "GARBAGE & REFUSE PROPERLY DISPOSED; FACILITIES MAINTAINED",
+      "citations": 6356,
+      "fail_rate_when_cited_pct": 62.29
+    },
+    {
+      "code": 52,
+      "description": "SEWAGE & WASTE WATER PROPERLY DISPOSED",
+      "citations": 2391,
+      "fail_rate_when_cited_pct": 57.3
+    },
+    {
+      "code": 33,
+      "description": "PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEMPERATURE CONTRO",
+      "citations": 4780,
+      "fail_rate_when_cited_pct": 54.0
+    },
+    {
+      "code": 10,
+      "description": "ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE",
+      "citations": 28962,
+      "fail_rate_when_cited_pct": 51.57
+    },
+    {
+      "code": 1,
+      "description": "PERSON IN CHARGE PRESENT, DEMONSTRATES KNOWLEDGE, AND PERFORMS DUTIES",
+      "citations": 5296,
+      "fail_rate_when_cited_pct": 51.17
+    }
+  ],
+  "fail_drivers_old_code": [
+    {
+      "code": 18,
+      "description": "NO EVIDENCE OF RODENT OR INSECT OUTER OPENINGS PROTECTED/RODENT PROOFE",
+      "citations": 16763,
+      "fail_rate_when_cited_pct": 98.02
+    },
+    {
+      "code": 24,
+      "description": "DISH WASHING FACILITIES: PROPERLY DESIGNED, CONSTRUCTED, MAINTAINED, I",
+      "citations": 3188,
+      "fail_rate_when_cited_pct": 93.88
+    },
+    {
+      "code": 29,
+      "description": "PREVIOUS MINOR VIOLATION(S) CORRECTED 7-42-090",
+      "citations": 6020,
+      "fail_rate_when_cited_pct": 92.16
+    },
+    {
+      "code": 19,
+      "description": "OUTSIDE GARBAGE WASTE GREASE AND STORAGE AREA; CLEAN, RODENT PROOF, AL",
+      "citations": 4235,
+      "fail_rate_when_cited_pct": 91.78
+    },
+    {
+      "code": 11,
+      "description": "ADEQUATE NUMBER, CONVENIENT, ACCESSIBLE, DESIGNED, AND MAINTAINED",
+      "citations": 3572,
+      "fail_rate_when_cited_pct": 79.65
+    },
+    {
+      "code": 16,
+      "description": "FOOD PROTECTED DURING STORAGE, PREPARATION, DISPLAY, SERVICE AND TRANS",
+      "citations": 5145,
+      "fail_rate_when_cited_pct": 72.73
+    },
+    {
+      "code": 12,
+      "description": "HAND WASHING FACILITIES: WITH SOAP AND SANITARY HAND DRYING DEVICES, C",
+      "citations": 3017,
+      "fail_rate_when_cited_pct": 63.11
+    },
+    {
+      "code": 2,
+      "description": "FACILITIES TO MAINTAIN PROPER TEMPERATURE",
+      "citations": 6273,
+      "fail_rate_when_cited_pct": 56.58
+    }
+  ],
+  "violations_per_outcome": [
+    {
+      "food_code_era": "2010-2018 code",
+      "outcome": "Fail",
+      "inspections": 33522,
+      "avg_violations": 5.44,
+      "zero_violation_pct": 8.76
+    },
+    {
+      "food_code_era": "2010-2018 code",
+      "outcome": "Pass",
+      "inspections": 100632,
+      "avg_violations": 2.54,
+      "zero_violation_pct": 21.81
+    },
+    {
+      "food_code_era": "2010-2018 code",
+      "outcome": "Pass w/ Conditions",
+      "inspections": 16517,
+      "avg_violations": 4.9,
+      "zero_violation_pct": 0.93
+    },
+    {
+      "food_code_era": "2018+ code",
+      "outcome": "Fail",
+      "inspections": 28070,
+      "avg_violations": 7.22,
+      "zero_violation_pct": 2.59
+    },
+    {
+      "food_code_era": "2018+ code",
+      "outcome": "Pass",
+      "inspections": 64531,
+      "avg_violations": 2.16,
+      "zero_violation_pct": 29.88
+    },
+    {
+      "food_code_era": "2018+ code",
+      "outcome": "Pass w/ Conditions",
+      "inspections": 30804,
+      "avg_violations": 5.44,
+      "zero_violation_pct": 2.62
+    }
+  ],
+  "severity_by_outcome_old_code": [
+    {
+      "severity": "Critical",
+      "outcome": "Fail",
+      "citations": 18370
+    },
+    {
+      "severity": "Critical",
+      "outcome": "Pass w/ Conditions",
+      "citations": 14021
+    },
+    {
+      "severity": "Minor / other",
+      "outcome": "Fail",
+      "citations": 123708
+    },
+    {
+      "severity": "Minor / other",
+      "outcome": "Pass",
+      "citations": 255116
+    },
+    {
+      "severity": "Minor / other",
+      "outcome": "Pass w/ Conditions",
+      "citations": 57707
+    },
+    {
+      "severity": "Serious",
+      "outcome": "Fail",
+      "citations": 40222
+    },
+    {
+      "severity": "Serious",
+      "outcome": "Pass w/ Conditions",
+      "citations": 9185
+    }
+  ],
+  "pest_violations_and_failure": [
+    {
+      "food_code_era": "2010-2018 code",
+      "pct_inspections_with_pest_finding": 13.87,
+      "fail_pct_with_pest": 74.93,
+      "fail_pct_without_pest": 13.77
+    },
+    {
+      "food_code_era": "2018+ code",
+      "pct_inspections_with_pest_finding": 12.4,
+      "fail_pct_with_pest": 64.7,
+      "fail_pct_without_pest": 16.81
+    }
+  ]
+}

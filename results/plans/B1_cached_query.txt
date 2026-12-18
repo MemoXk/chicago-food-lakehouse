@@ -1,0 +1,100 @@
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- == Final Plan ==
+   * HashAggregate (11)
+   +- AQEShuffleRead (10)
+      +- ShuffleQueryStage (9), Statistics(sizeInBytes=368.0 B, rowCount=8)
+         +- Exchange (8)
+            +- * HashAggregate (7)
+               +- TableCacheQueryStage (6), Statistics(sizeInBytes=23.5 MiB, rowCount=3.19E+5)
+                  +- InMemoryTableScan (1)
+                        +- InMemoryRelation (2)
+                              +- * Project (5)
+                                 +- * ColumnarToRow (4)
+                                    +- Scan parquet  (3)
++- == Initial Plan ==
+   HashAggregate (14)
+   +- Exchange (13)
+      +- HashAggregate (12)
+         +- InMemoryTableScan (1)
+               +- InMemoryRelation (2)
+                     +- * Project (5)
+                        +- * ColumnarToRow (4)
+                           +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [2]: [risk#3415, outcome#3427]
+Arguments: [risk#3415, outcome#3427]
+
+(2) InMemoryRelation
+Arguments: [inspection_id#3409, inspection_year#3422, risk#3415, facility_group#3414, zip#3420, outcome#3427, violation_count#3428, inspection_category#3424, is_reinspection#3425], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@1ff21ec1,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Project [inspection_id#3409, inspection_year#3422, risk#3415, facility_group#3414, zip#3420, outcome#3427, violation_count#3428, inspection_category#3424, is_reinspection#3425]
++- *(1) ColumnarToRow
+   +- FileScan parquet [inspection_id#3409,facility_group#3414,risk#3415,zip#3420,inspection_category#3424,is_reinspection#3425,outcome#3427,violation_count#3428,inspection_year#3422] Batched: true, DataFilters: [], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[hdfs://namenode:9000/food/delta/silver_inspections], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<inspection_id:int,facility_group:string,risk:string,zip:string,inspection_category:string,...
+,None)
+
+(3) Scan parquet 
+Output [9]: [inspection_id#3409, facility_group#3414, risk#3415, zip#3420, inspection_category#3424, is_reinspection#3425, outcome#3427, violation_count#3428, inspection_year#3422]
+Batched: true
+Location: PreparedDeltaFileIndex [hdfs://namenode:9000/food/delta/silver_inspections]
+ReadSchema: struct<inspection_id:int,facility_group:string,risk:string,zip:string,inspection_category:string,is_reinspection:boolean,outcome:string,violation_count:int>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [9]: [inspection_id#3409, facility_group#3414, risk#3415, zip#3420, inspection_category#3424, is_reinspection#3425, outcome#3427, violation_count#3428, inspection_year#3422]
+
+(5) Project [codegen id : 1]
+Output [9]: [inspection_id#3409, inspection_year#3422, risk#3415, facility_group#3414, zip#3420, outcome#3427, violation_count#3428, inspection_category#3424, is_reinspection#3425]
+Input [9]: [inspection_id#3409, facility_group#3414, risk#3415, zip#3420, inspection_category#3424, is_reinspection#3425, outcome#3427, violation_count#3428, inspection_year#3422]
+
+(6) TableCacheQueryStage
+Output [2]: [risk#3415, outcome#3427]
+Arguments: 0
+
+(7) HashAggregate [codegen id : 1]
+Input [2]: [risk#3415, outcome#3427]
+Keys [1]: [risk#3415]
+Functions [1]: [partial_avg(cast((outcome#3427 = Fail) as int))]
+Aggregate Attributes [2]: [sum#7937, count#7938L]
+Results [3]: [risk#3415, sum#7939, count#7940L]
+
+(8) Exchange
+Input [3]: [risk#3415, sum#7939, count#7940L]
+Arguments: hashpartitioning(risk#3415, 8), ENSURE_REQUIREMENTS, [plan_id=4042]
+
+(9) ShuffleQueryStage
+Output [3]: [risk#3415, sum#7939, count#7940L]
+Arguments: 1
+
+(10) AQEShuffleRead
+Input [3]: [risk#3415, sum#7939, count#7940L]
+Arguments: coalesced
+
+(11) HashAggregate [codegen id : 2]
+Input [3]: [risk#3415, sum#7939, count#7940L]
+Keys [1]: [risk#3415]
+Functions [1]: [avg(cast((outcome#3427 = Fail) as int))]
+Aggregate Attributes [1]: [avg(cast((outcome#3427 = Fail) as int))#7798]
+Results [2]: [risk#3415, avg(cast((outcome#3427 = Fail) as int))#7798 AS avg(CAST((outcome = Fail) AS INT))#7799]
+
+(12) HashAggregate
+Input [2]: [risk#3415, outcome#3427]
+Keys [1]: [risk#3415]
+Functions [1]: [partial_avg(cast((outcome#3427 = Fail) as int))]
+Aggregate Attributes [2]: [sum#7937, count#7938L]
+Results [3]: [risk#3415, sum#7939, count#7940L]
+
+(13) Exchange
+Input [3]: [risk#3415, sum#7939, count#7940L]
+Arguments: hashpartitioning(risk#3415, 8), ENSURE_REQUIREMENTS, [plan_id=4016]
+
+(14) HashAggregate
+Input [3]: [risk#3415, sum#7939, count#7940L]
+Keys [1]: [risk#3415]
+Functions [1]: [avg(cast((outcome#3427 = Fail) as int))]
+Aggregate Attributes [1]: [avg(cast((outcome#3427 = Fail) as int))#7798]
+Results [2]: [risk#3415, avg(cast((outcome#3427 = Fail) as int))#7798 AS avg(CAST((outcome = Fail) AS INT))#7799]
+
+(15) AdaptiveSparkPlan
+Output [2]: [risk#3415, avg(CAST((outcome = Fail) AS INT))#7799]
+Arguments: isFinalPlan=true
+

@@ -1,0 +1,116 @@
+== Physical Plan ==
+AdaptiveSparkPlan (19)
++- == Final Plan ==
+   * Sort (12)
+   +- AQEShuffleRead (11)
+      +- ShuffleQueryStage (10), Statistics(sizeInBytes=544.0 B, rowCount=10)
+         +- Exchange (9)
+            +- * HashAggregate (8)
+               +- AQEShuffleRead (7)
+                  +- ShuffleQueryStage (6), Statistics(sizeInBytes=624.0 B, rowCount=10)
+                     +- Exchange (5)
+                        +- * HashAggregate (4)
+                           +- * Filter (3)
+                              +- * ColumnarToRow (2)
+                                 +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (18)
+   +- Exchange (17)
+      +- HashAggregate (16)
+         +- Exchange (15)
+            +- HashAggregate (14)
+               +- Filter (13)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [risk#80, results#87, inspection_year#93]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:9000/food/parquet/inspections_by_year]
+PartitionFilters: [isnotnull(inspection_year#93), (inspection_year#93 >= 2023), (inspection_year#93 <= 2025)]
+PushedFilters: [In(results, [Fail,Pass,Pass w/ Conditions])]
+ReadSchema: struct<risk:string,results:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [risk#80, results#87, inspection_year#93]
+
+(3) Filter [codegen id : 1]
+Input [3]: [risk#80, results#87, inspection_year#93]
+Condition : results#87 IN (Pass,Fail,Pass w/ Conditions)
+
+(4) HashAggregate [codegen id : 1]
+Input [3]: [risk#80, results#87, inspection_year#93]
+Keys [2]: [inspection_year#93, risk#80]
+Functions [2]: [partial_count(1), partial_avg(CASE WHEN (results#87 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#553L, sum#554, count#555L]
+Results [5]: [inspection_year#93, risk#80, count#556L, sum#557, count#558L]
+
+(5) Exchange
+Input [5]: [inspection_year#93, risk#80, count#556L, sum#557, count#558L]
+Arguments: hashpartitioning(inspection_year#93, risk#80, 8), ENSURE_REQUIREMENTS, [plan_id=2486]
+
+(6) ShuffleQueryStage
+Output [5]: [inspection_year#93, risk#80, count#556L, sum#557, count#558L]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [5]: [inspection_year#93, risk#80, count#556L, sum#557, count#558L]
+Arguments: coalesced
+
+(8) HashAggregate [codegen id : 2]
+Input [5]: [inspection_year#93, risk#80, count#556L, sum#557, count#558L]
+Keys [2]: [inspection_year#93, risk#80]
+Functions [2]: [count(1), avg(CASE WHEN (results#87 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#547L, avg(CASE WHEN (results#87 = Fail) THEN 1 ELSE 0 END)#548]
+Results [4]: [inspection_year#93, risk#80, count(1)#547L AS inspections#545L, round((100.0 * avg(CASE WHEN (results#87 = Fail) THEN 1 ELSE 0 END)#548), 2) AS fail_pct#546]
+
+(9) Exchange
+Input [4]: [inspection_year#93, risk#80, inspections#545L, fail_pct#546]
+Arguments: rangepartitioning(inspection_year#93 ASC NULLS FIRST, risk#80 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2516]
+
+(10) ShuffleQueryStage
+Output [4]: [inspection_year#93, risk#80, inspections#545L, fail_pct#546]
+Arguments: 1
+
+(11) AQEShuffleRead
+Input [4]: [inspection_year#93, risk#80, inspections#545L, fail_pct#546]
+Arguments: coalesced
+
+(12) Sort [codegen id : 3]
+Input [4]: [inspection_year#93, risk#80, inspections#545L, fail_pct#546]
+Arguments: [inspection_year#93 ASC NULLS FIRST, risk#80 ASC NULLS FIRST], true, 0
+
+(13) Filter
+Input [3]: [risk#80, results#87, inspection_year#93]
+Condition : results#87 IN (Pass,Fail,Pass w/ Conditions)
+
+(14) HashAggregate
+Input [3]: [risk#80, results#87, inspection_year#93]
+Keys [2]: [inspection_year#93, risk#80]
+Functions [2]: [partial_count(1), partial_avg(CASE WHEN (results#87 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#553L, sum#554, count#555L]
+Results [5]: [inspection_year#93, risk#80, count#556L, sum#557, count#558L]
+
+(15) Exchange
+Input [5]: [inspection_year#93, risk#80, count#556L, sum#557, count#558L]
+Arguments: hashpartitioning(inspection_year#93, risk#80, 8), ENSURE_REQUIREMENTS, [plan_id=2461]
+
+(16) HashAggregate
+Input [5]: [inspection_year#93, risk#80, count#556L, sum#557, count#558L]
+Keys [2]: [inspection_year#93, risk#80]
+Functions [2]: [count(1), avg(CASE WHEN (results#87 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#547L, avg(CASE WHEN (results#87 = Fail) THEN 1 ELSE 0 END)#548]
+Results [4]: [inspection_year#93, risk#80, count(1)#547L AS inspections#545L, round((100.0 * avg(CASE WHEN (results#87 = Fail) THEN 1 ELSE 0 END)#548), 2) AS fail_pct#546]
+
+(17) Exchange
+Input [4]: [inspection_year#93, risk#80, inspections#545L, fail_pct#546]
+Arguments: rangepartitioning(inspection_year#93 ASC NULLS FIRST, risk#80 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2464]
+
+(18) Sort
+Input [4]: [inspection_year#93, risk#80, inspections#545L, fail_pct#546]
+Arguments: [inspection_year#93 ASC NULLS FIRST, risk#80 ASC NULLS FIRST], true, 0
+
+(19) AdaptiveSparkPlan
+Output [4]: [inspection_year#93, risk#80, inspections#545L, fail_pct#546]
+Arguments: isFinalPlan=true
+

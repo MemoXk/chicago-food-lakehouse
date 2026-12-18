@@ -1,0 +1,681 @@
+
+==============================================================================
+1. Table history (DESCRIBE HISTORY)
+==============================================================================
++-------+-----------------------+---------+------+------------+
+|version|timestamp              |operation|mode  |rows_written|
++-------+-----------------------+---------+------+------------+
+|0      |2026-12-17 18:16:01.89 |WRITE    |Append|172879      |
+|1      |2026-12-17 18:18:36.729|WRITE    |Append|57839       |
+|2      |2026-12-17 18:20:40.666|WRITE    |Append|54425       |
+|3      |2026-12-17 18:22:48.679|WRITE    |Append|34871       |
++-------+-----------------------+---------+------+------------+
+
++-------+--------------+--------+--------+-------+
+|version|operation     |rows_out|inserted|updated|
++-------+--------------+--------+--------+-------+
+|0      |CREATE TABLE  |NULL    |NULL    |NULL   |
+|1      |ADD CONSTRAINT|NULL    |NULL    |NULL   |
+|2      |ADD CONSTRAINT|NULL    |NULL    |NULL   |
+|3      |ADD CONSTRAINT|NULL    |NULL    |NULL   |
+|4      |WRITE         |172207  |NULL    |NULL   |
+|5      |MERGE         |57829   |57829   |0      |
+|6      |MERGE         |54419   |54419   |0      |
+|7      |MERGE         |34866   |34866   |0      |
+|8      |MERGE         |54419   |0       |0      |
++-------+--------------+--------+--------+-------+
+
+
+==============================================================================
+2. Time travel
+==============================================================================
+00:26:40.950 [Thread-6] WARN  org.apache.spark.sql.catalyst.util.SparkStringUtils - Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+silver VERSION AS OF  0 (          CREATE TABLE) -> 0 rows
+silver VERSION AS OF  1 (        ADD CONSTRAINT) -> 0 rows
+silver VERSION AS OF  2 (        ADD CONSTRAINT) -> 0 rows
+silver VERSION AS OF  3 (        ADD CONSTRAINT) -> 0 rows
+silver VERSION AS OF  4 (                 WRITE) -> 172,207 rows
+silver VERSION AS OF  5 (                 MERGE) -> 230,036 rows
+silver VERSION AS OF  6 (                 MERGE) -> 284,455 rows
+silver VERSION AS OF  7 (                 MERGE) -> 319,321 rows
+silver VERSION AS OF  8 (                 MERGE) -> 319,321 rows
+{'query': 'SELECT COUNT(*) FROM delta.`silver` VERSION AS OF 4', 'rows': 172207, 'timestampAsOf': '2026-12-17 18:17:07.487', 'rows_by_timestamp': 172207}
+
+==============================================================================
+3. Schema evolution (Bronze) and schema enforcement
+==============================================================================
++---------+------+---------------------+
+|_batch_id|rows  |rows_with_record_hash|
++---------+------+---------------------+
+|1        |172879|0                    |
+|2        |57839 |0                    |
+|3        |54425 |54425                |
+|4        |34871 |34871                |
++---------+------+---------------------+
+
+{'bronze_version_first': 0, 'bronze_version_latest': 3, 'columns_at_first_version': 21, 'columns_now': 23, 'added_columns': ['_source_file', '_record_hash'], 'lineage_by_batch': '+---------+------+---------------------+\n|_batch_id|rows  |rows_with_record_hash|\n+---------+------+---------------------+\n|1        |172879|0                    |\n|2        |57839 |0                    |\n|3        |54425 |54425                |\n|4        |34871 |34871                |\n+---------+------+---------------------+\n'}
+{'rejected': True, 'error': '[_LEGACY_ERROR_TEMP_DELTA_0007] A schema mismatch detected when writing to the Delta table (Table ID: cbbfae43-acd5-428d-ba08-ae3cc716467b). To enable schema migration using DataFrameWriter or DataStreamWriter, please set: \'.option("mergeSchema", "true")\'.', 'bronze_version_unchanged': True}
+
+==============================================================================
+4. CHECK / NOT NULL constraints on Silver
+==============================================================================
+delta.constraints.valid_date = inspection_date >= '2010-01-01'
+delta.constraints.valid_risk_level = risk_level IS NULL OR risk_level BETWEEN 1 AND 3
+delta.constraints.valid_result = results IN ( 'Pass' , 'Pass w/ Conditions' , 'Fail' , 'Out of Business' , 'No Entry' , 'Not Ready' , 'Business Not Located' )
+NOT NULL columns: ['inspection_id']
+00:27:27.389 [task-result-getter-2] WARN  org.apache.spark.scheduler.TaskSetManager - Lost task 0.0 in stage 119.0 (TID 842) (172.20.0.8 executor 0): org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_result (results IN ('Pass', 'Pass w/ Conditions', 'Fail', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:
+ - results : Passed
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226)
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+00:27:27.544 [task-result-getter-1] ERROR org.apache.spark.scheduler.TaskSetManager - Task 0 in stage 119.0 failed 4 times; aborting job
+00:27:27.553 [Thread-6] ERROR org.apache.spark.sql.delta.files.DeltaFileFormatWriter - Aborting job 75a42298-17af-4a3c-9d08-7ad8949692a3
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 119.0 failed 4 times, most recent failure: Lost task 0.3 in stage 119.0 (TID 845) (172.20.0.8 executor 0): org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_result (results IN ('Pass', 'Pass w/ Conditions', 'Fail', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:
+ - results : Passed
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226)
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2834) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2833) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2833) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at scala.Option.foreach(Option.scala:407) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3102) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3036) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3025) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:995) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:267) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:300) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:236) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:216) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$2(TransactionalWrite.scala:468) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:426) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:384) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:259) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:255) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:248) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:245) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeFiles(WriteIntoDelta.scala:377) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeAndReturnCommitData(WriteIntoDelta.scala:340) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.$anonfun$run$1(WriteIntoDelta.scala:108) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.DeltaLog.withNewTransaction(DeltaLog.scala:241) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.run(WriteIntoDelta.scala:103) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.sources.DeltaDataSource.createRelation(DeltaDataSource.scala:206) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461) ~[spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76) [spark-sql-api_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:307) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_512]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_512]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_512]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_512]
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244) [py4j-0.10.9.7.jar:?]
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374) [py4j-0.10.9.7.jar:?]
+	at py4j.Gateway.invoke(Gateway.java:282) [py4j-0.10.9.7.jar:?]
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132) [py4j-0.10.9.7.jar:?]
+	at py4j.commands.CallCommand.execute(CallCommand.java:79) [py4j-0.10.9.7.jar:?]
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182) [py4j-0.10.9.7.jar:?]
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106) [py4j-0.10.9.7.jar:?]
+	at java.lang.Thread.run(Thread.java:750) [?:1.8.0_512]
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_result (results IN ('Pass', 'Pass w/ Conditions', 'Fail', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:
+ - results : Passed
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) ~[?:1.8.0_512]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) ~[?:1.8.0_512]
+	... 1 more
+invalid_result {'rejected': True, 'error': "An error occurred while calling o302.save. : org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_result (results IN ('Pass', 'Pass w/ Conditions', 'Fail', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:  - results : Passed"}
+00:27:28.773 [task-result-getter-0] WARN  org.apache.spark.scheduler.TaskSetManager - Lost task 0.0 in stage 122.0 (TID 896) (172.20.0.8 executor 0): org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_date (inspection_date >= '2010-01-01') violated by row with values:
+ - inspection_date : 14609
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.CheckDeltaInvariant_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226)
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+00:27:28.933 [task-result-getter-3] ERROR org.apache.spark.scheduler.TaskSetManager - Task 0 in stage 122.0 failed 4 times; aborting job
+00:27:28.936 [Thread-6] ERROR org.apache.spark.sql.delta.files.DeltaFileFormatWriter - Aborting job 2f6cbfb4-5817-42ba-9026-4b40f3786e49
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 122.0 failed 4 times, most recent failure: Lost task 0.3 in stage 122.0 (TID 899) (172.20.0.8 executor 0): org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_date (inspection_date >= '2010-01-01') violated by row with values:
+ - inspection_date : 14609
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.CheckDeltaInvariant_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226)
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2834) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2833) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2833) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at scala.Option.foreach(Option.scala:407) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3102) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3036) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3025) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:995) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:267) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:300) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:236) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:216) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$2(TransactionalWrite.scala:468) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:426) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:384) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:259) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:255) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:248) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:245) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeFiles(WriteIntoDelta.scala:377) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeAndReturnCommitData(WriteIntoDelta.scala:340) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.$anonfun$run$1(WriteIntoDelta.scala:108) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.DeltaLog.withNewTransaction(DeltaLog.scala:241) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.run(WriteIntoDelta.scala:103) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.sources.DeltaDataSource.createRelation(DeltaDataSource.scala:206) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461) ~[spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76) [spark-sql-api_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:307) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_512]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_512]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_512]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_512]
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244) [py4j-0.10.9.7.jar:?]
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374) [py4j-0.10.9.7.jar:?]
+	at py4j.Gateway.invoke(Gateway.java:282) [py4j-0.10.9.7.jar:?]
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132) [py4j-0.10.9.7.jar:?]
+	at py4j.commands.CallCommand.execute(CallCommand.java:79) [py4j-0.10.9.7.jar:?]
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182) [py4j-0.10.9.7.jar:?]
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106) [py4j-0.10.9.7.jar:?]
+	at java.lang.Thread.run(Thread.java:750) [?:1.8.0_512]
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_date (inspection_date >= '2010-01-01') violated by row with values:
+ - inspection_date : 14609
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:78) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:106) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:117) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.CheckDeltaInvariant_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_0$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) ~[?:1.8.0_512]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) ~[?:1.8.0_512]
+	... 1 more
+date_before_2010 {'rejected': True, 'error': "An error occurred while calling o306.save. : org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_date (inspection_date >= '2010-01-01') violated by row with values:  - inspection_date : 14609"}
+00:27:29.830 [task-result-getter-2] WARN  org.apache.spark.scheduler.TaskSetManager - Lost task 0.0 in stage 125.0 (TID 950) (172.20.0.8 executor 0): org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_NOT_NULL_CONSTRAINT_VIOLATED] NOT NULL constraint violated for column: inspection_id.
+
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getNotNullInvariantViolationException(InvariantViolationException.scala:53)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:58)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226)
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+00:27:29.972 [task-result-getter-1] ERROR org.apache.spark.scheduler.TaskSetManager - Task 0 in stage 125.0 failed 4 times; aborting job
+00:27:29.974 [Thread-6] ERROR org.apache.spark.sql.delta.files.DeltaFileFormatWriter - Aborting job b8af4882-94b6-4105-83b9-462bf057e00f
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 125.0 failed 4 times, most recent failure: Lost task 0.3 in stage 125.0 (TID 953) (172.20.0.8 executor 0): org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_NOT_NULL_CONSTRAINT_VIOLATED] NOT NULL constraint violated for column: inspection_id.
+
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getNotNullInvariantViolationException(InvariantViolationException.scala:53)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:58)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_1$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226)
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893)
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:750)
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2834) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2833) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2833) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at scala.Option.foreach(Option.scala:407) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1253) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3102) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3036) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3025) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:995) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:267) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:300) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:236) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:216) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$2(TransactionalWrite.scala:468) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:426) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:384) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:259) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:255) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:248) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:245) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeFiles(WriteIntoDelta.scala:377) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeAndReturnCommitData(WriteIntoDelta.scala:340) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.$anonfun$run$1(WriteIntoDelta.scala:108) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.DeltaLog.withNewTransaction(DeltaLog.scala:241) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.run(WriteIntoDelta.scala:103) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.sources.DeltaDataSource.createRelation(DeltaDataSource.scala:206) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461) ~[spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76) [spark-sql-api_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437) [spark-catalyst_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:307) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243) [spark-sql_2.12-3.5.7.jar:3.5.7]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_512]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_512]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_512]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_512]
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244) [py4j-0.10.9.7.jar:?]
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374) [py4j-0.10.9.7.jar:?]
+	at py4j.Gateway.invoke(Gateway.java:282) [py4j-0.10.9.7.jar:?]
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132) [py4j-0.10.9.7.jar:?]
+	at py4j.commands.CallCommand.execute(CallCommand.java:79) [py4j-0.10.9.7.jar:?]
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182) [py4j-0.10.9.7.jar:?]
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106) [py4j-0.10.9.7.jar:?]
+	at java.lang.Thread.run(Thread.java:750) [?:1.8.0_512]
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_NOT_NULL_CONSTRAINT_VIOLATED] NOT NULL constraint violated for column: inspection_id.
+
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getNotNullInvariantViolationException(InvariantViolationException.scala:53) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:58) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.writeFields_0_1$(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89) ~[io.delta_delta-spark_2.12-3.3.3.jar:3.3.3]
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.sort(UnsafeExternalRowSorter.java:226) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.sql.execution.SortExec.$anonfun$doExecute$1(SortExec.scala:119) ~[spark-sql_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2(RDD.scala:893) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.$anonfun$mapPartitionsInternal$2$adapted(RDD.scala:893) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.scheduler.Task.run(Task.scala:141) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64) ~[spark-common-utils_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61) ~[spark-common-utils_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624) ~[spark-core_2.12-3.5.7.jar:3.5.7]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) ~[?:1.8.0_512]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) ~[?:1.8.0_512]
+	... 1 more
+null_inspection_id {'rejected': True, 'error': 'An error occurred while calling o310.save. : org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_NOT_NULL_CONSTRAINT_VIOLATED] NOT NULL constraint violated for column: inspection_id. '}
+
+==============================================================================
+5. MERGE (update + insert) with a SIMULATED correction feed, then RESTORE
+==============================================================================
++-------------+--------------+------------------+
+|inspection_id|dba_name      |results           |
++-------------+--------------+------------------+
+|2629248      |KANELA        |Pass w/ Conditions|
+|2629251      |CITY CAFE INC.|Pass w/ Conditions|
++-------------+--------------+------------------+
+
++-------------+---------------------------------+-------+
+|inspection_id|dba_name                         |results|
++-------------+---------------------------------+-------+
+|2629248      |KANELA                           |Pass   |
+|2629251      |CITY CAFE INC.                   |Pass   |
+|990000010    |DEMO ROW - SIMULATED LATE ARRIVAL|Pass   |
++-------------+---------------------------------+-------+
+
+00:27:50.335 [dag-scheduler-event-loop] WARN  org.apache.spark.scheduler.DAGScheduler - Broadcasting large task binary with size 1078.2 KiB
++-------------+--------------+------------------+
+|inspection_id|dba_name      |results           |
++-------------+--------------+------------------+
+|2629248      |KANELA        |Pass w/ Conditions|
+|2629251      |CITY CAFE INC.|Pass w/ Conditions|
++-------------+--------------+------------------+
+
+{'numSourceRows': '3', 'numTargetRowsUpdated': '2', 'numTargetRowsInserted': '1', 'numTargetFilesAdded': '1', 'numTargetFilesRemoved': '1'} RESTORE
+
+==============================================================================
+6. DESCRIBE DETAIL
+==============================================================================
+{'bronze': {'numFiles': 18, 'sizeInBytes': 120176389, 'partitionColumns': ['inspection_year'], 'rows': 320014}, 'silver': {'numFiles': 36, 'sizeInBytes': 40941989, 'partitionColumns': ['inspection_year'], 'rows': 319321}, 'silver_violations': {'numFiles': 54, 'sizeInBytes': 80936998, 'partitionColumns': ['inspection_year'], 'rows': 1033086}, 'quarantine': {'numFiles': 22, 'sizeInBytes': 377126, 'partitionColumns': [], 'rows': 693}, 'dq_results': {'numFiles': 8, 'sizeInBytes': 30379, 'partitionColumns': [], 'rows': 76}}
+
+==============================================================================
+7. Data-quality results (all batches) and quarantine
+==============================================================================
++--------------------------------------+---------+-----------------------------------+----+---+---+---+
+|rule_id                               |severity |action                             |1   |2  |3  |4  |
++--------------------------------------+---------+-----------------------------------+----+---+---+---+
+|D1_exact_duplicate_rows               |duplicate|dropped                            |0   |0  |0  |0  |
+|D2_duplicate_inspection_id            |duplicate|keep 1 row per id                  |0   |0  |0  |0  |
+|E1_missing_inspection_id              |error    |quarantine                         |0   |0  |0  |0  |
+|E2_missing_or_bad_date                |error    |quarantine                         |0   |0  |0  |0  |
+|E3_future_date                        |error    |quarantine                         |0   |0  |0  |0  |
+|E4_unknown_result                     |error    |quarantine                         |0   |0  |0  |0  |
+|E5_no_establishment_id                |error    |quarantine                         |0   |0  |0  |0  |
+|E6_malformed_csv_row                  |error    |quarantine                         |0   |0  |0  |0  |
+|E7_pass_contradicts_violations        |error    |quarantine                         |351 |0  |0  |0  |
+|E8_duplicate_report                   |error    |quarantine (first copy kept)       |321 |10 |6  |5  |
+|W1_risk_missing_or_All                |warning  |set risk='Unknown', risk_level NULL|74  |23 |36 |48 |
+|W2_facility_type_missing              |warning  |set facility_type='UNKNOWN'        |4588|311|237|232|
+|W3_city_imputed_from_zip              |warning  |city set to CHICAGO                |50  |32 |26 |38 |
+|W4_city_misspelling_fixed             |warning  |city set to CHICAGO                |54  |25 |27 |11 |
+|W5_outside_chicago_or_no_city         |warning  |flag only                          |194 |44 |44 |39 |
+|W6_zip_missing_or_invalid             |warning  |zip set to NULL                    |32  |3  |4  |4  |
+|W7_no_coordinates                     |warning  |flag only                          |557 |193|193|126|
+|W8_coordinates_out_of_bounds          |warning  |coordinates set to NULL            |0   |0  |0  |0  |
+|W9_violations_on_non_inspection_result|warning  |flag only                          |457 |225|148|85 |
++--------------------------------------+---------+-----------------------------------+----+---+---+---+
+
++-------------+----------+---------------+-------+--------------------------------------+--------------------------------+
+|inspection_id|license_no|inspection_date|results|violations                            |dq_errors                       |
++-------------+----------+---------------+-------+--------------------------------------+--------------------------------+
+|58309        |15042     |2010-02-16     |Pass   |12. HAND WASHING FACILITIES: WITH SOAP|[E7_pass_contradicts_violations]|
+|58319        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |
+|58320        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |
+|58321        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |
+|58322        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |
+|58323        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |
++-------------+----------+---------------+-------+--------------------------------------+--------------------------------+
+only showing top 6 rows
+
++-------------+-------------+--------------+----------------------------------+------------------------------+-------------------+
+|inspection_id|violation_seq|violation_code|violation_desc                    |violation_comment             |severity           |
++-------------+-------------+--------------+----------------------------------+------------------------------+-------------------+
+|2648236      |1            |3             |MANAGEMENT, FOOD EMPLOYEE AND COND|OBSERVED NO SIGNED EMPLOYEES H|Priority Foundation|
+|2648236      |2            |10            |ADEQUATE HANDWASHING SINKS PROPERL|OBSERVED NO HAND WASHING SIGNA|Not stated         |
+|2648236      |3            |38            |INSECTS, RODENTS, & ANIMALS NOT PR|OBSERVED A GAP ALONG BOTTOM OF|Not stated         |
+|2648236      |4            |51            |PLUMBING INSTALLED; PROPER BACKFLO|OBSERVED NO SERVICE SINK/DUMP |Not stated         |
+|2648236      |5            |55            |PHYSICAL FACILITIES INSTALLED, MAI|OBSERVED A GAP IN BETWEEN CONC|Not stated         |
++-------------+-------------+--------------+----------------------------------+------------------------------+-------------------+
+
++-------------+--------------+----------+-------+-----+-------------------+---------------+------------------+---------------+--------------------------+
+|inspection_id|facility_group|risk_level|city   |zip  |inspection_category|is_reinspection|outcome           |violation_count|dq_warnings               |
++-------------+--------------+----------+-------+-----+-------------------+---------------+------------------+---------------+--------------------------+
+|2648251      |UNKNOWN       |1         |CHICAGO|60602|LICENSE            |false          |Not inspected     |0              |[W2_facility_type_missing]|
+|2648250      |UNKNOWN       |2         |CHICAGO|60605|LICENSE            |false          |Not inspected     |0              |[W2_facility_type_missing]|
+|2648236      |RESTAURANT    |2         |CHICAGO|60601|LICENSE            |false          |Pass w/ Conditions|5              |[]                        |
+|2648221      |RESTAURANT    |1         |CHICAGO|60610|LICENSE            |true           |Pass              |0              |[]                        |
++-------------+--------------+----------+-------+-----+-------------------+---------------+------------------+---------------+--------------------------+
+only showing top 4 rows
+
+[saved] results/04_delta_operations.json

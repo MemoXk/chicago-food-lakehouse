@@ -1,0 +1,52 @@
+before: {'bronze': {'rows': 0, 'version': None}, 'silver': {'rows': 0, 'version': None}, 'silver_violations': {'rows': 0, 'version': None}, 'quarantine': {'rows': 0, 'version': None}, 'dq_results': {'rows': 0, 'version': None}}
+
+==============================================================================
+batch1: Parquet -> Bronze  (2010-01-01 .. 2018-06-30)
+==============================================================================
+00:16:03.977 [Thread-6] WARN  org.apache.spark.sql.catalyst.util.SparkStringUtils - Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+{'source_rows': 172879, 'seconds': 28.84, 'version_before': None, 'version_after': 0, 'write_skipped_by_txn': False}
+
+==============================================================================
+batch1: Bronze -> clean + validate
+==============================================================================
+{'rows_in': 172879, 'valid': 172207, 'invalid': 672, 'exact_duplicates': 0, 'duplicate_ids': 0, 'quarantined_by_rule': {'E7_pass_contradicts_violations': 351, 'E8_duplicate_report': 321}, 'seconds': 28.01}
+
+==============================================================================
+batch1: Silver MERGE
+==============================================================================
+{'mode': 'initial load (INSERT into empty table)', 'last_operation': {'version': 4, 'operation': 'WRITE', 'metrics': {'numOutputRows': '172207', 'numOutputBytes': '22840882', 'numFiles': '27'}}, 'seconds': 30.79}
+
+==============================================================================
+batch1: parse violations
+==============================================================================
+
+==============================================================================
+batch1: quarantine + dq_results
+==============================================================================
++--------------------------------------+---------+------------+-----------+----------+-----------------------------------+
+|rule_id                               |severity |rows_checked|rows_failed|failed_pct|action                             |
++--------------------------------------+---------+------------+-----------+----------+-----------------------------------+
+|D1_exact_duplicate_rows               |duplicate|172207      |0          |0.0       |dropped                            |
+|D2_duplicate_inspection_id            |duplicate|172207      |0          |0.0       |keep 1 row per id                  |
+|E1_missing_inspection_id              |error    |172879      |0          |0.0       |quarantine                         |
+|E2_missing_or_bad_date                |error    |172879      |0          |0.0       |quarantine                         |
+|E3_future_date                        |error    |172879      |0          |0.0       |quarantine                         |
+|E4_unknown_result                     |error    |172879      |0          |0.0       |quarantine                         |
+|E5_no_establishment_id                |error    |172879      |0          |0.0       |quarantine                         |
+|E6_malformed_csv_row                  |error    |172879      |0          |0.0       |quarantine                         |
+|E7_pass_contradicts_violations        |error    |172879      |351        |0.203     |quarantine                         |
+|E8_duplicate_report                   |error    |172879      |321        |0.186     |quarantine (first copy kept)       |
+|W1_risk_missing_or_All                |warning  |172879      |74         |0.043     |set risk='Unknown', risk_level NULL|
+|W2_facility_type_missing              |warning  |172879      |4588       |2.654     |set facility_type='UNKNOWN'        |
+|W3_city_imputed_from_zip              |warning  |172879      |50         |0.029     |city set to CHICAGO                |
+|W4_city_misspelling_fixed             |warning  |172879      |54         |0.031     |city set to CHICAGO                |
+|W5_outside_chicago_or_no_city         |warning  |172879      |194        |0.112     |flag only                          |
+|W6_zip_missing_or_invalid             |warning  |172879      |32         |0.019     |zip set to NULL                    |
+|W7_no_coordinates                     |warning  |172879      |557        |0.322     |flag only                          |
+|W8_coordinates_out_of_bounds          |warning  |172879      |0          |0.0       |coordinates set to NULL            |
+|W9_violations_on_non_inspection_result|warning  |172879      |457        |0.264     |flag only                          |
++--------------------------------------+---------+------------+-----------+----------+-----------------------------------+
+
+after: {'bronze': {'rows': 172879, 'version': 0}, 'silver': {'rows': 172207, 'version': 4}, 'silver_violations': {'rows': 520441, 'version': 0}, 'quarantine': {'rows': 672, 'version': 0}, 'dq_results': {'rows': 19, 'version': 0}}
+duplicate inspection_id values in Silver: 0
+[saved] results/03_incremental_batch1.json

@@ -1,0 +1,103 @@
+{
+  "batch": {
+    "id": 1,
+    "label": "initial load",
+    "start": "2010-01-01",
+    "end": "2018-06-30"
+  },
+  "run": "batch1",
+  "steps": {
+    "bronze": {
+      "source_rows": 172879,
+      "seconds": 28.84,
+      "version_before": null,
+      "version_after": 0,
+      "write_skipped_by_txn": false
+    },
+    "validate": {
+      "rows_in": 172879,
+      "valid": 172207,
+      "invalid": 672,
+      "exact_duplicates": 0,
+      "duplicate_ids": 0,
+      "quarantined_by_rule": {
+        "E7_pass_contradicts_violations": 351,
+        "E8_duplicate_report": 321
+      },
+      "seconds": 28.01
+    },
+    "silver": {
+      "mode": "initial load (INSERT into empty table)",
+      "last_operation": {
+        "version": 4,
+        "operation": "WRITE",
+        "metrics": {
+          "numOutputRows": "172207",
+          "numOutputBytes": "22840882",
+          "numFiles": "27"
+        }
+      },
+      "seconds": 30.79
+    },
+    "silver_violations": {
+      "last_operation": {
+        "version": 0,
+        "operation": "WRITE",
+        "metrics": {
+          "numOutputRows": "520441",
+          "numOutputBytes": "40069995",
+          "numFiles": "27"
+        }
+      },
+      "seconds": 16.09
+    }
+  },
+  "before": {
+    "bronze": {
+      "rows": 0,
+      "version": null
+    },
+    "silver": {
+      "rows": 0,
+      "version": null
+    },
+    "silver_violations": {
+      "rows": 0,
+      "version": null
+    },
+    "quarantine": {
+      "rows": 0,
+      "version": null
+    },
+    "dq_results": {
+      "rows": 0,
+      "version": null
+    }
+  },
+  "after": {
+    "bronze": {
+      "rows": 172879,
+      "version": 0
+    },
+    "silver": {
+      "rows": 172207,
+      "version": 4
+    },
+    "silver_violations": {
+      "rows": 520441,
+      "version": 0
+    },
+    "quarantine": {
+      "rows": 672,
+      "version": 0
+    },
+    "dq_results": {
+      "rows": 19,
+      "version": 0
+    }
+  },
+  "duplicate_ids_in_silver": 0,
+  "silver_rows_by_batch": {
+    "1": 172207
+  }
+}

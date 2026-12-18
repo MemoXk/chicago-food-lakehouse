@@ -1,0 +1,120 @@
+== Physical Plan ==
+AdaptiveSparkPlan (20)
++- == Final Plan ==
+   * Sort (12)
+   +- AQEShuffleRead (11)
+      +- ShuffleQueryStage (10), Statistics(sizeInBytes=408.0 B, rowCount=17)
+         +- Exchange (9)
+            +- * HashAggregate (8)
+               +- AQEShuffleRead (7)
+                  +- ShuffleQueryStage (6), Statistics(sizeInBytes=456.0 B, rowCount=19)
+                     +- Exchange (5)
+                        +- * HashAggregate (4)
+                           +- * Project (3)
+                              +- * Filter (2)
+                                 +- Scan csv  (1)
++- == Initial Plan ==
+   Sort (19)
+   +- Exchange (18)
+      +- HashAggregate (17)
+         +- Exchange (16)
+            +- HashAggregate (15)
+               +- Project (14)
+                  +- Filter (13)
+                     +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [2]: [inspection_date#10, violations#13]
+Batched: false
+Location: InMemoryFileIndex [hdfs://namenode:9000/food/raw/food_inspections.csv]
+ReadSchema: struct<inspection_date:date,violations:string>
+
+(2) Filter [codegen id : 1]
+Input [2]: [inspection_date#10, violations#13]
+Condition : (Contains(upper(violations#13), RODENT) OR Contains(upper(violations#13), MICE))
+
+(3) Project [codegen id : 1]
+Output [1]: [year(inspection_date#10) AS inspection_year#36]
+Input [2]: [inspection_date#10, violations#13]
+
+(4) HashAggregate [codegen id : 1]
+Input [1]: [inspection_year#36]
+Keys [1]: [inspection_year#36]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#981L]
+Results [2]: [inspection_year#36, count#982L]
+
+(5) Exchange
+Input [2]: [inspection_year#36, count#982L]
+Arguments: hashpartitioning(inspection_year#36, 8), ENSURE_REQUIREMENTS, [plan_id=4300]
+
+(6) ShuffleQueryStage
+Output [2]: [inspection_year#36, count#982L]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [2]: [inspection_year#36, count#982L]
+Arguments: coalesced
+
+(8) HashAggregate [codegen id : 2]
+Input [2]: [inspection_year#36, count#982L]
+Keys [1]: [inspection_year#36]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#978L]
+Results [2]: [inspection_year#36, count(1)#978L AS inspections_mentioning_rodents#977L]
+
+(9) Exchange
+Input [2]: [inspection_year#36, inspections_mentioning_rodents#977L]
+Arguments: rangepartitioning(inspection_year#36 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=4331]
+
+(10) ShuffleQueryStage
+Output [2]: [inspection_year#36, inspections_mentioning_rodents#977L]
+Arguments: 1
+
+(11) AQEShuffleRead
+Input [2]: [inspection_year#36, inspections_mentioning_rodents#977L]
+Arguments: coalesced
+
+(12) Sort [codegen id : 3]
+Input [2]: [inspection_year#36, inspections_mentioning_rodents#977L]
+Arguments: [inspection_year#36 ASC NULLS FIRST], true, 0
+
+(13) Filter
+Input [2]: [inspection_date#10, violations#13]
+Condition : (Contains(upper(violations#13), RODENT) OR Contains(upper(violations#13), MICE))
+
+(14) Project
+Output [1]: [year(inspection_date#10) AS inspection_year#36]
+Input [2]: [inspection_date#10, violations#13]
+
+(15) HashAggregate
+Input [1]: [inspection_year#36]
+Keys [1]: [inspection_year#36]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#981L]
+Results [2]: [inspection_year#36, count#982L]
+
+(16) Exchange
+Input [2]: [inspection_year#36, count#982L]
+Arguments: hashpartitioning(inspection_year#36, 8), ENSURE_REQUIREMENTS, [plan_id=4277]
+
+(17) HashAggregate
+Input [2]: [inspection_year#36, count#982L]
+Keys [1]: [inspection_year#36]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#978L]
+Results [2]: [inspection_year#36, count(1)#978L AS inspections_mentioning_rodents#977L]
+
+(18) Exchange
+Input [2]: [inspection_year#36, inspections_mentioning_rodents#977L]
+Arguments: rangepartitioning(inspection_year#36 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=4280]
+
+(19) Sort
+Input [2]: [inspection_year#36, inspections_mentioning_rodents#977L]
+Arguments: [inspection_year#36 ASC NULLS FIRST], true, 0
+
+(20) AdaptiveSparkPlan
+Output [2]: [inspection_year#36, inspections_mentioning_rodents#977L]
+Arguments: isFinalPlan=true
+

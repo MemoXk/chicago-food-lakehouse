@@ -1,0 +1,792 @@
+{
+  "history_bronze": [
+    {
+      "version": 0,
+      "timestamp": "2026-12-18 00:16:01.890000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Append",
+        "partitionBy": "[\"inspection_year\"]"
+      },
+      "metrics": {
+        "numOutputRows": "172879",
+        "numFiles": "9"
+      }
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-12-18 00:18:36.729000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Append",
+        "partitionBy": "[\"inspection_year\"]"
+      },
+      "metrics": {
+        "numOutputRows": "57839",
+        "numFiles": "4"
+      }
+    },
+    {
+      "version": 2,
+      "timestamp": "2026-12-18 00:20:40.666000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Append",
+        "partitionBy": "[\"inspection_year\"]"
+      },
+      "metrics": {
+        "numOutputRows": "54425",
+        "numFiles": "3"
+      }
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-18 00:22:48.679000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Append",
+        "partitionBy": "[\"inspection_year\"]"
+      },
+      "metrics": {
+        "numOutputRows": "34871",
+        "numFiles": "2"
+      }
+    }
+  ],
+  "history_silver": [
+    {
+      "version": 0,
+      "timestamp": "2026-12-18 00:16:39.599000",
+      "operation": "CREATE TABLE",
+      "parameters": {
+        "partitionBy": "[\"inspection_year\"]"
+      },
+      "metrics": {}
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-12-18 00:16:44.464000",
+      "operation": "ADD CONSTRAINT",
+      "parameters": {
+        "name": "valid_result",
+        "expr": "results IN ( 'Pass' , 'Pass w/ Conditions' , 'Fail' , 'Out of Business' , 'No Entry' , 'Not Ready' , 'Business Not Located' )"
+      },
+      "metrics": {}
+    },
+    {
+      "version": 2,
+      "timestamp": "2026-12-18 00:16:48.745000",
+      "operation": "ADD CONSTRAINT",
+      "parameters": {
+        "name": "valid_date",
+        "expr": "inspection_date >= '2010-01-01'"
+      },
+      "metrics": {}
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-18 00:16:52.958000",
+      "operation": "ADD CONSTRAINT",
+      "parameters": {
+        "name": "valid_risk_level",
+        "expr": "risk_level IS NULL OR risk_level BETWEEN 1 AND 3"
+      },
+      "metrics": {}
+    },
+    {
+      "version": 4,
+      "timestamp": "2026-12-18 00:17:07.487000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Append",
+        "partitionBy": "[]"
+      },
+      "metrics": {
+        "numOutputRows": "172207",
+        "numFiles": "27"
+      }
+    },
+    {
+      "version": 5,
+      "timestamp": "2026-12-18 00:19:09.980000",
+      "operation": "MERGE",
+      "parameters": {
+        "matchedPredicates": "[{\"predicate\":\"NOT (_row_hash#10648 = _row_hash#9180)\",\"actionType\":\"update\"}]",
+        "predicate": "[\"(((inspection_year#10635 >= 2018) AND (inspection_year#10635 <= 2021)) AND (inspection_id#10622 = inspection_id#9128))\"]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      },
+      "metrics": {
+        "numOutputRows": "57829",
+        "numTargetRowsInserted": "57829",
+        "numTargetRowsUpdated": "0",
+        "numSourceRows": "57829",
+        "numTargetFilesAdded": "4",
+        "numTargetFilesRemoved": "0"
+      }
+    },
+    {
+      "version": 6,
+      "timestamp": "2026-12-18 00:21:17.464000",
+      "operation": "MERGE",
+      "parameters": {
+        "matchedPredicates": "[{\"predicate\":\"NOT (_row_hash#10991 = _row_hash#9473)\",\"actionType\":\"update\"}]",
+        "predicate": "[\"(((inspection_year#10978 >= 2022) AND (inspection_year#10978 <= 2024)) AND (inspection_id#10965 = inspection_id#9421))\"]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      },
+      "metrics": {
+        "numOutputRows": "54419",
+        "numTargetRowsInserted": "54419",
+        "numTargetRowsUpdated": "0",
+        "numSourceRows": "54419",
+        "numTargetFilesAdded": "3",
+        "numTargetFilesRemoved": "0"
+      }
+    },
+    {
+      "version": 7,
+      "timestamp": "2026-12-18 00:23:16.860000",
+      "operation": "MERGE",
+      "parameters": {
+        "matchedPredicates": "[{\"predicate\":\"NOT (_row_hash#11131 = _row_hash#9613)\",\"actionType\":\"update\"}]",
+        "predicate": "[\"(((inspection_year#11118 >= 2025) AND (inspection_year#11118 <= 2026)) AND (inspection_id#11105 = inspection_id#9561))\"]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      },
+      "metrics": {
+        "numOutputRows": "34866",
+        "numTargetRowsInserted": "34866",
+        "numTargetRowsUpdated": "0",
+        "numSourceRows": "34866",
+        "numTargetFilesAdded": "2",
+        "numTargetFilesRemoved": "0"
+      }
+    },
+    {
+      "version": 8,
+      "timestamp": "2026-12-18 00:25:09.943000",
+      "operation": "MERGE",
+      "parameters": {
+        "matchedPredicates": "[{\"predicate\":\"NOT (_row_hash#10427 = _row_hash#8909)\",\"actionType\":\"update\"}]",
+        "predicate": "[\"(((inspection_year#10414 >= 2022) AND (inspection_year#10414 <= 2024)) AND (inspection_id#10401 = inspection_id#8857))\"]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      },
+      "metrics": {
+        "numOutputRows": "54419",
+        "numTargetRowsInserted": "0",
+        "numTargetRowsUpdated": "0",
+        "numSourceRows": "54419",
+        "numTargetFilesAdded": "3",
+        "numTargetFilesRemoved": "3"
+      }
+    }
+  ],
+  "history_silver_violations": [
+    {
+      "version": 0,
+      "timestamp": "2026-12-18 00:17:23.788000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Append",
+        "partitionBy": "[\"inspection_year\"]"
+      },
+      "metrics": {
+        "numOutputRows": "520441",
+        "numFiles": "27"
+      }
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-12-18 00:19:22.347000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[\"inspection_year\"]",
+        "predicate": "inspection_date >= '2018-07-01' AND inspection_date <= '2021-12-31'"
+      },
+      "metrics": {
+        "numOutputRows": "235939",
+        "numFiles": "12",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 2,
+      "timestamp": "2026-12-18 00:21:30.758000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[\"inspection_year\"]",
+        "predicate": "inspection_date >= '2022-01-01' AND inspection_date <= '2024-12-31'"
+      },
+      "metrics": {
+        "numOutputRows": "175190",
+        "numFiles": "9",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-18 00:23:26.153000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[\"inspection_year\"]",
+        "predicate": "inspection_date >= '2025-01-01' AND inspection_date <= '2026-12-31'"
+      },
+      "metrics": {
+        "numOutputRows": "101516",
+        "numFiles": "6",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 4,
+      "timestamp": "2026-12-18 00:25:24.943000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[\"inspection_year\"]",
+        "predicate": "inspection_date >= '2022-01-01' AND inspection_date <= '2024-12-31'"
+      },
+      "metrics": {
+        "numOutputRows": "175190",
+        "numFiles": "9",
+        "numRemovedFiles": "9"
+      }
+    }
+  ],
+  "history_quarantine": [
+    {
+      "version": 0,
+      "timestamp": "2026-12-18 00:17:27.415000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Append",
+        "partitionBy": "[]"
+      },
+      "metrics": {
+        "numOutputRows": "672",
+        "numFiles": "8"
+      }
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-12-18 00:19:27.149000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]",
+        "predicate": "_batch_id = 2"
+      },
+      "metrics": {
+        "numOutputRows": "10",
+        "numFiles": "6",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 2,
+      "timestamp": "2026-12-18 00:21:35.958000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]",
+        "predicate": "_batch_id = 3"
+      },
+      "metrics": {
+        "numOutputRows": "6",
+        "numFiles": "4",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-18 00:23:29.320000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]",
+        "predicate": "_batch_id = 4"
+      },
+      "metrics": {
+        "numOutputRows": "5",
+        "numFiles": "4",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 4,
+      "timestamp": "2026-12-18 00:25:28.741000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]",
+        "predicate": "_batch_id = 3"
+      },
+      "metrics": {
+        "numOutputRows": "6",
+        "numFiles": "4",
+        "numRemovedFiles": "4"
+      }
+    }
+  ],
+  "history_dq_results": [
+    {
+      "version": 0,
+      "timestamp": "2026-12-18 00:17:30.731000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Append",
+        "partitionBy": "[]"
+      },
+      "metrics": {
+        "numOutputRows": "19",
+        "numFiles": "2"
+      }
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-12-18 00:19:31.932000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]",
+        "predicate": "batch_id = 2"
+      },
+      "metrics": {
+        "numOutputRows": "19",
+        "numFiles": "2",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 2,
+      "timestamp": "2026-12-18 00:21:41.123000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]",
+        "predicate": "batch_id = 3"
+      },
+      "metrics": {
+        "numOutputRows": "19",
+        "numFiles": "2",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-18 00:23:34.201000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]",
+        "predicate": "batch_id = 4"
+      },
+      "metrics": {
+        "numOutputRows": "19",
+        "numFiles": "2",
+        "numRemovedFiles": "0"
+      }
+    },
+    {
+      "version": 4,
+      "timestamp": "2026-12-18 00:25:33.881000",
+      "operation": "WRITE",
+      "parameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]",
+        "predicate": "batch_id = 3"
+      },
+      "metrics": {
+        "numOutputRows": "19",
+        "numFiles": "2",
+        "numRemovedFiles": "2"
+      }
+    }
+  ],
+  "silver_rows_per_version": [
+    {
+      "version": 0,
+      "operation": "CREATE TABLE",
+      "rows": 0
+    },
+    {
+      "version": 1,
+      "operation": "ADD CONSTRAINT",
+      "rows": 0
+    },
+    {
+      "version": 2,
+      "operation": "ADD CONSTRAINT",
+      "rows": 0
+    },
+    {
+      "version": 3,
+      "operation": "ADD CONSTRAINT",
+      "rows": 0
+    },
+    {
+      "version": 4,
+      "operation": "WRITE",
+      "rows": 172207
+    },
+    {
+      "version": 5,
+      "operation": "MERGE",
+      "rows": 230036
+    },
+    {
+      "version": 6,
+      "operation": "MERGE",
+      "rows": 284455
+    },
+    {
+      "version": 7,
+      "operation": "MERGE",
+      "rows": 319321
+    },
+    {
+      "version": 8,
+      "operation": "MERGE",
+      "rows": 319321
+    }
+  ],
+  "time_travel_sql": {
+    "query": "SELECT COUNT(*) FROM delta.`silver` VERSION AS OF 4",
+    "rows": 172207,
+    "timestampAsOf": "2026-12-17 18:17:07.487",
+    "rows_by_timestamp": 172207
+  },
+  "schema_evolution": {
+    "bronze_version_first": 0,
+    "bronze_version_latest": 3,
+    "columns_at_first_version": 21,
+    "columns_now": 23,
+    "added_columns": [
+      "_source_file",
+      "_record_hash"
+    ],
+    "lineage_by_batch": "+---------+------+---------------------+\n|_batch_id|rows  |rows_with_record_hash|\n+---------+------+---------------------+\n|1        |172879|0                    |\n|2        |57839 |0                    |\n|3        |54425 |54425                |\n|4        |34871 |34871                |\n+---------+------+---------------------+\n"
+  },
+  "schema_enforcement": {
+    "rejected": true,
+    "error": "[_LEGACY_ERROR_TEMP_DELTA_0007] A schema mismatch detected when writing to the Delta table (Table ID: cbbfae43-acd5-428d-ba08-ae3cc716467b). To enable schema migration using DataFrameWriter or DataStreamWriter, please set: '.option(\"mergeSchema\", \"true\")'.",
+    "bronze_version_unchanged": true
+  },
+  "constraints": {
+    "delta.constraints.valid_date": "inspection_date >= '2010-01-01'",
+    "delta.constraints.valid_risk_level": "risk_level IS NULL OR risk_level BETWEEN 1 AND 3",
+    "delta.constraints.valid_result": "results IN ( 'Pass' , 'Pass w/ Conditions' , 'Fail' , 'Out of Business' , 'No Entry' , 'Not Ready' , 'Business Not Located' )"
+  },
+  "not_null_columns": [
+    "inspection_id"
+  ],
+  "constraint_tests": {
+    "invalid_result": {
+      "rejected": true,
+      "error": "An error occurred while calling o302.save. : org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_result (results IN ('Pass', 'Pass w/ Conditions', 'Fail', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:  - results : Passed"
+    },
+    "date_before_2010": {
+      "rejected": true,
+      "error": "An error occurred while calling o306.save. : org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_date (inspection_date >= '2010-01-01') violated by row with values:  - inspection_date : 14609"
+    },
+    "null_inspection_id": {
+      "rejected": true,
+      "error": "An error occurred while calling o310.save. : org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_NOT_NULL_CONSTRAINT_VIOLATED] NOT NULL constraint violated for column: inspection_id. "
+    },
+    "silver_version_unchanged": true
+  },
+  "merge_demo": {
+    "version_before": 8,
+    "version_after_merge": 9,
+    "metrics": {
+      "numSourceRows": "3",
+      "numTargetRowsUpdated": "2",
+      "numTargetRowsInserted": "1",
+      "numTargetFilesAdded": "1",
+      "numTargetFilesRemoved": "1"
+    },
+    "rows_before (VERSION AS OF 8)": "+-------------+--------------+------------------+\n|inspection_id|dba_name      |results           |\n+-------------+--------------+------------------+\n|2629248      |KANELA        |Pass w/ Conditions|\n|2629251      |CITY CAFE INC.|Pass w/ Conditions|\n+-------------+--------------+------------------+\n",
+    "rows_after_merge": "+-------------+---------------------------------+-------+\n|inspection_id|dba_name                         |results|\n+-------------+---------------------------------+-------+\n|2629248      |KANELA                           |Pass   |\n|2629251      |CITY CAFE INC.                   |Pass   |\n|990000010    |DEMO ROW - SIMULATED LATE ARRIVAL|Pass   |\n+-------------+---------------------------------+-------+\n"
+  },
+  "restore": {
+    "version": 10,
+    "operation": "RESTORE",
+    "restored_to": 8,
+    "rows_after_restore": "+-------------+--------------+------------------+\n|inspection_id|dba_name      |results           |\n+-------------+--------------+------------------+\n|2629248      |KANELA        |Pass w/ Conditions|\n|2629251      |CITY CAFE INC.|Pass w/ Conditions|\n+-------------+--------------+------------------+\n",
+    "row_count_now": 319321
+  },
+  "table_details": {
+    "bronze": {
+      "numFiles": 18,
+      "sizeInBytes": 120176389,
+      "partitionColumns": [
+        "inspection_year"
+      ],
+      "rows": 320014
+    },
+    "silver": {
+      "numFiles": 36,
+      "sizeInBytes": 40941989,
+      "partitionColumns": [
+        "inspection_year"
+      ],
+      "rows": 319321
+    },
+    "silver_violations": {
+      "numFiles": 54,
+      "sizeInBytes": 80936998,
+      "partitionColumns": [
+        "inspection_year"
+      ],
+      "rows": 1033086
+    },
+    "quarantine": {
+      "numFiles": 22,
+      "sizeInBytes": 377126,
+      "partitionColumns": [],
+      "rows": 693
+    },
+    "dq_results": {
+      "numFiles": 8,
+      "sizeInBytes": 30379,
+      "partitionColumns": [],
+      "rows": 76
+    }
+  },
+  "silver_schema": "root\n |-- inspection_id: integer (nullable = false)\n |-- license_no: integer (nullable = true)\n |-- dba_name: string (nullable = true)\n |-- aka_name: string (nullable = true)\n |-- facility_type: string (nullable = true)\n |-- facility_group: string (nullable = true)\n |-- risk: string (nullable = true)\n |-- risk_level: integer (nullable = true)\n |-- address: string (nullable = true)\n |-- city: string (nullable = true)\n |-- state: string (nullable = true)\n |-- zip: string (nullable = true)\n |-- inspection_date: date (nullable = true)\n |-- inspection_year: integer (nullable = true)\n |-- inspection_type: string (nullable = true)\n |-- inspection_category: string (nullable = true)\n |-- is_reinspection: boolean (nullable = true)\n |-- results: string (nullable = true)\n |-- outcome: string (nullable = true)\n |-- violation_count: integer (nullable = true)\n |-- violation_codes: array (nullable = true)\n |    |-- element: integer (containsNull = true)\n |-- critical_serious_count: integer (nullable = true)\n |-- food_code_era: string (nullable = true)\n |-- latitude: double (nullable = true)\n |-- longitude: double (nullable = true)\n |-- dq_warnings: array (nullable = true)\n |    |-- element: string (containsNull = true)\n |-- _row_hash: string (nullable = true)\n |-- _batch_id: integer (nullable = true)\n |-- _processed_at: timestamp (nullable = true)\n",
+  "violations_schema": "root\n |-- inspection_id: integer (nullable = true)\n |-- inspection_date: date (nullable = true)\n |-- inspection_year: integer (nullable = true)\n |-- violation_seq: integer (nullable = true)\n |-- violation_code: integer (nullable = true)\n |-- violation_desc: string (nullable = true)\n |-- violation_comment: string (nullable = true)\n |-- food_code_era: string (nullable = true)\n |-- severity: string (nullable = true)\n |-- _batch_id: integer (nullable = true)\n",
+  "dq_results": [
+    {
+      "rule_id": "D1_exact_duplicate_rows",
+      "severity": "duplicate",
+      "action": "dropped",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "D2_duplicate_inspection_id",
+      "severity": "duplicate",
+      "action": "keep 1 row per id",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "E1_missing_inspection_id",
+      "severity": "error",
+      "action": "quarantine",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "E2_missing_or_bad_date",
+      "severity": "error",
+      "action": "quarantine",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "E3_future_date",
+      "severity": "error",
+      "action": "quarantine",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "E4_unknown_result",
+      "severity": "error",
+      "action": "quarantine",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "E5_no_establishment_id",
+      "severity": "error",
+      "action": "quarantine",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "E6_malformed_csv_row",
+      "severity": "error",
+      "action": "quarantine",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "E7_pass_contradicts_violations",
+      "severity": "error",
+      "action": "quarantine",
+      "1": 351,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "E8_duplicate_report",
+      "severity": "error",
+      "action": "quarantine (first copy kept)",
+      "1": 321,
+      "2": 10,
+      "3": 6,
+      "4": 5
+    },
+    {
+      "rule_id": "W1_risk_missing_or_All",
+      "severity": "warning",
+      "action": "set risk='Unknown', risk_level NULL",
+      "1": 74,
+      "2": 23,
+      "3": 36,
+      "4": 48
+    },
+    {
+      "rule_id": "W2_facility_type_missing",
+      "severity": "warning",
+      "action": "set facility_type='UNKNOWN'",
+      "1": 4588,
+      "2": 311,
+      "3": 237,
+      "4": 232
+    },
+    {
+      "rule_id": "W3_city_imputed_from_zip",
+      "severity": "warning",
+      "action": "city set to CHICAGO",
+      "1": 50,
+      "2": 32,
+      "3": 26,
+      "4": 38
+    },
+    {
+      "rule_id": "W4_city_misspelling_fixed",
+      "severity": "warning",
+      "action": "city set to CHICAGO",
+      "1": 54,
+      "2": 25,
+      "3": 27,
+      "4": 11
+    },
+    {
+      "rule_id": "W5_outside_chicago_or_no_city",
+      "severity": "warning",
+      "action": "flag only",
+      "1": 194,
+      "2": 44,
+      "3": 44,
+      "4": 39
+    },
+    {
+      "rule_id": "W6_zip_missing_or_invalid",
+      "severity": "warning",
+      "action": "zip set to NULL",
+      "1": 32,
+      "2": 3,
+      "3": 4,
+      "4": 4
+    },
+    {
+      "rule_id": "W7_no_coordinates",
+      "severity": "warning",
+      "action": "flag only",
+      "1": 557,
+      "2": 193,
+      "3": 193,
+      "4": 126
+    },
+    {
+      "rule_id": "W8_coordinates_out_of_bounds",
+      "severity": "warning",
+      "action": "coordinates set to NULL",
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    {
+      "rule_id": "W9_violations_on_non_inspection_result",
+      "severity": "warning",
+      "action": "flag only",
+      "1": 457,
+      "2": 225,
+      "3": 148,
+      "4": 85
+    }
+  ],
+  "dq_rows_checked": {
+    "1": 172879,
+    "3": 54425,
+    "2": 57839,
+    "4": 34871
+  },
+  "quarantine_by_reason": [
+    {
+      "reason": "E7_pass_contradicts_violations",
+      "1": 351,
+      "2": null,
+      "3": null,
+      "4": null
+    },
+    {
+      "reason": "E8_duplicate_report",
+      "1": 321,
+      "2": 10,
+      "3": 6,
+      "4": 5
+    }
+  ],
+  "quarantine_sample": "+-------------+----------+---------------+-------+--------------------------------------+--------------------------------+\n|inspection_id|license_no|inspection_date|results|violations                            |dq_errors                       |\n+-------------+----------+---------------+-------+--------------------------------------+--------------------------------+\n|58309        |15042     |2010-02-16     |Pass   |12. HAND WASHING FACILITIES: WITH SOAP|[E7_pass_contradicts_violations]|\n|58319        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |\n|58320        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |\n|58321        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |\n|58322        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |\n|58323        |2013962   |2010-02-19     |Pass   |NULL                                  |[E8_duplicate_report]           |\n+-------------+----------+---------------+-------+--------------------------------------+--------------------------------+\nonly showing top 6 rows\n",
+  "violations_sample": "+-------------+-------------+--------------+----------------------------------+------------------------------+-------------------+\n|inspection_id|violation_seq|violation_code|violation_desc                    |violation_comment             |severity           |\n+-------------+-------------+--------------+----------------------------------+------------------------------+-------------------+\n|2648236      |1            |3             |MANAGEMENT, FOOD EMPLOYEE AND COND|OBSERVED NO SIGNED EMPLOYEES H|Priority Foundation|\n|2648236      |2            |10            |ADEQUATE HANDWASHING SINKS PROPERL|OBSERVED NO HAND WASHING SIGNA|Not stated         |\n|2648236      |3            |38            |INSECTS, RODENTS, & ANIMALS NOT PR|OBSERVED A GAP ALONG BOTTOM OF|Not stated         |\n|2648236      |4            |51            |PLUMBING INSTALLED; PROPER BACKFLO|OBSERVED NO SERVICE SINK/DUMP |Not stated         |\n|2648236      |5            |55            |PHYSICAL FACILITIES INSTALLED, MAI|OBSERVED A GAP IN BETWEEN CONC|Not stated         |\n+-------------+-------------+--------------+----------------------------------+------------------------------+-------------------+\n",
+  "silver_sample": "+-------------+--------------+----------+-------+-----+-------------------+---------------+------------------+---------------+--------------------------+\n|inspection_id|facility_group|risk_level|city   |zip  |inspection_category|is_reinspection|outcome           |violation_count|dq_warnings               |\n+-------------+--------------+----------+-------+-----+-------------------+---------------+------------------+---------------+--------------------------+\n|2648251      |UNKNOWN       |1         |CHICAGO|60602|LICENSE            |false          |Not inspected     |0              |[W2_facility_type_missing]|\n|2648250      |UNKNOWN       |2         |CHICAGO|60605|LICENSE            |false          |Not inspected     |0              |[W2_facility_type_missing]|\n|2648236      |RESTAURANT    |2         |CHICAGO|60601|LICENSE            |false          |Pass w/ Conditions|5              |[]                        |\n|2648221      |RESTAURANT    |1         |CHICAGO|60610|LICENSE            |true           |Pass              |0              |[]                        |\n+-------------+--------------+----------+-------+-----+-------------------+---------------+------------------+---------------+--------------------------+\nonly showing top 4 rows\n",
+  "silver_warning_counts": [
+    {
+      "warning": "W1_risk_missing_or_All",
+      "count": 181
+    },
+    {
+      "warning": "W2_facility_type_missing",
+      "count": 5355
+    },
+    {
+      "warning": "W3_city_imputed_from_zip",
+      "count": 146
+    },
+    {
+      "warning": "W4_city_misspelling_fixed",
+      "count": 117
+    },
+    {
+      "warning": "W5_outside_chicago_or_no_city",
+      "count": 321
+    },
+    {
+      "warning": "W6_zip_missing_or_invalid",
+      "count": 43
+    },
+    {
+      "warning": "W7_no_coordinates",
+      "count": 1069
+    },
+    {
+      "warning": "W9_violations_on_non_inspection_result",
+      "count": 915
+    }
+  ],
+  "silver_rows_with_any_warning": 7669
+}

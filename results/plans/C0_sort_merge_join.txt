@@ -1,0 +1,201 @@
+== Physical Plan ==
+AdaptiveSparkPlan (35)
++- == Final Plan ==
+   * HashAggregate (22)
+   +- AQEShuffleRead (21)
+      +- ShuffleQueryStage (20), Statistics(sizeInBytes=3.4 KiB, rowCount=44)
+         +- Exchange (19)
+            +- * HashAggregate (18)
+               +- * Project (17)
+                  +- * SortMergeJoin Inner (16)
+                     :- * Sort (8)
+                     :  +- AQEShuffleRead (7)
+                     :     +- ShuffleQueryStage (6), Statistics(sizeInBytes=39.4 MiB, rowCount=1.03E+6)
+                     :        +- Exchange (5)
+                     :           +- * Project (4)
+                     :              +- * Filter (3)
+                     :                 +- * ColumnarToRow (2)
+                     :                    +- Scan parquet  (1)
+                     +- * Sort (15)
+                        +- AQEShuffleRead (14)
+                           +- ShuffleQueryStage (13), Statistics(sizeInBytes=18.1 MiB, rowCount=3.19E+5)
+                              +- Exchange (12)
+                                 +- * Project (11)
+                                    +- * ColumnarToRow (10)
+                                       +- Scan parquet  (9)
++- == Initial Plan ==
+   HashAggregate (34)
+   +- Exchange (33)
+      +- HashAggregate (32)
+         +- Project (31)
+            +- SortMergeJoin Inner (30)
+               :- Sort (26)
+               :  +- Exchange (25)
+               :     +- Project (24)
+               :        +- Filter (23)
+               :           +- Scan parquet  (1)
+               +- Sort (29)
+                  +- Exchange (28)
+                     +- Project (27)
+                        +- Scan parquet  (9)
+
+
+(1) Scan parquet 
+Output [3]: [inspection_id#10127, food_code_era#10134, inspection_year#10129]
+Batched: true
+Location: PreparedDeltaFileIndex [hdfs://namenode:9000/food/delta/silver_violations]
+PushedFilters: [IsNotNull(inspection_id)]
+ReadSchema: struct<inspection_id:int,food_code_era:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [inspection_id#10127, food_code_era#10134, inspection_year#10129]
+
+(3) Filter [codegen id : 1]
+Input [3]: [inspection_id#10127, food_code_era#10134, inspection_year#10129]
+Condition : isnotnull(inspection_id#10127)
+
+(4) Project [codegen id : 1]
+Output [2]: [inspection_id#10127, food_code_era#10134]
+Input [3]: [inspection_id#10127, food_code_era#10134, inspection_year#10129]
+
+(5) Exchange
+Input [2]: [inspection_id#10127, food_code_era#10134]
+Arguments: hashpartitioning(inspection_id#10127, 8), ENSURE_REQUIREMENTS, [plan_id=5804]
+
+(6) ShuffleQueryStage
+Output [2]: [inspection_id#10127, food_code_era#10134]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [2]: [inspection_id#10127, food_code_era#10134]
+Arguments: coalesced
+
+(8) Sort [codegen id : 3]
+Input [2]: [inspection_id#10127, food_code_era#10134]
+Arguments: [inspection_id#10127 ASC NULLS FIRST], false, 0
+
+(9) Scan parquet 
+Output [4]: [inspection_id#10151, facility_group#10156, outcome#10169, inspection_year#10164]
+Batched: true
+Location: PreparedDeltaFileIndex [hdfs://namenode:9000/food/delta/silver_inspections]
+ReadSchema: struct<inspection_id:int,facility_group:string,outcome:string>
+
+(10) ColumnarToRow [codegen id : 2]
+Input [4]: [inspection_id#10151, facility_group#10156, outcome#10169, inspection_year#10164]
+
+(11) Project [codegen id : 2]
+Output [3]: [inspection_id#10151, facility_group#10156, outcome#10169]
+Input [4]: [inspection_id#10151, facility_group#10156, outcome#10169, inspection_year#10164]
+
+(12) Exchange
+Input [3]: [inspection_id#10151, facility_group#10156, outcome#10169]
+Arguments: hashpartitioning(inspection_id#10151, 8), ENSURE_REQUIREMENTS, [plan_id=5823]
+
+(13) ShuffleQueryStage
+Output [3]: [inspection_id#10151, facility_group#10156, outcome#10169]
+Arguments: 1
+
+(14) AQEShuffleRead
+Input [3]: [inspection_id#10151, facility_group#10156, outcome#10169]
+Arguments: coalesced
+
+(15) Sort [codegen id : 4]
+Input [3]: [inspection_id#10151, facility_group#10156, outcome#10169]
+Arguments: [inspection_id#10151 ASC NULLS FIRST], false, 0
+
+(16) SortMergeJoin [codegen id : 5]
+Left keys [1]: [inspection_id#10127]
+Right keys [1]: [inspection_id#10151]
+Join type: Inner
+Join condition: None
+
+(17) Project [codegen id : 5]
+Output [3]: [food_code_era#10134, facility_group#10156, outcome#10169]
+Input [5]: [inspection_id#10127, food_code_era#10134, inspection_id#10151, facility_group#10156, outcome#10169]
+
+(18) HashAggregate [codegen id : 5]
+Input [3]: [food_code_era#10134, facility_group#10156, outcome#10169]
+Keys [2]: [facility_group#10156, food_code_era#10134]
+Functions [2]: [partial_count(1), partial_avg(cast((outcome#10169 = Fail) as int))]
+Aggregate Attributes [3]: [count#10414L, sum#10415, count#10416L]
+Results [5]: [facility_group#10156, food_code_era#10134, count#10417L, sum#10418, count#10419L]
+
+(19) Exchange
+Input [5]: [facility_group#10156, food_code_era#10134, count#10417L, sum#10418, count#10419L]
+Arguments: hashpartitioning(facility_group#10156, food_code_era#10134, 8), ENSURE_REQUIREMENTS, [plan_id=5916]
+
+(20) ShuffleQueryStage
+Output [5]: [facility_group#10156, food_code_era#10134, count#10417L, sum#10418, count#10419L]
+Arguments: 2
+
+(21) AQEShuffleRead
+Input [5]: [facility_group#10156, food_code_era#10134, count#10417L, sum#10418, count#10419L]
+Arguments: coalesced
+
+(22) HashAggregate [codegen id : 6]
+Input [5]: [facility_group#10156, food_code_era#10134, count#10417L, sum#10418, count#10419L]
+Keys [2]: [facility_group#10156, food_code_era#10134]
+Functions [2]: [count(1), avg(cast((outcome#10169 = Fail) as int))]
+Aggregate Attributes [2]: [count(1)#10223L, avg(cast((outcome#10169 = Fail) as int))#10225]
+Results [4]: [facility_group#10156, food_code_era#10134, count(1)#10223L AS citations#10224L, round((avg(cast((outcome#10169 = Fail) as int))#10225 * 100.0), 2) AS fail_pct#10226]
+
+(23) Filter
+Input [3]: [inspection_id#10127, food_code_era#10134, inspection_year#10129]
+Condition : isnotnull(inspection_id#10127)
+
+(24) Project
+Output [2]: [inspection_id#10127, food_code_era#10134]
+Input [3]: [inspection_id#10127, food_code_era#10134, inspection_year#10129]
+
+(25) Exchange
+Input [2]: [inspection_id#10127, food_code_era#10134]
+Arguments: hashpartitioning(inspection_id#10127, 8), ENSURE_REQUIREMENTS, [plan_id=5761]
+
+(26) Sort
+Input [2]: [inspection_id#10127, food_code_era#10134]
+Arguments: [inspection_id#10127 ASC NULLS FIRST], false, 0
+
+(27) Project
+Output [3]: [inspection_id#10151, facility_group#10156, outcome#10169]
+Input [4]: [inspection_id#10151, facility_group#10156, outcome#10169, inspection_year#10164]
+
+(28) Exchange
+Input [3]: [inspection_id#10151, facility_group#10156, outcome#10169]
+Arguments: hashpartitioning(inspection_id#10151, 8), ENSURE_REQUIREMENTS, [plan_id=5762]
+
+(29) Sort
+Input [3]: [inspection_id#10151, facility_group#10156, outcome#10169]
+Arguments: [inspection_id#10151 ASC NULLS FIRST], false, 0
+
+(30) SortMergeJoin
+Left keys [1]: [inspection_id#10127]
+Right keys [1]: [inspection_id#10151]
+Join type: Inner
+Join condition: None
+
+(31) Project
+Output [3]: [food_code_era#10134, facility_group#10156, outcome#10169]
+Input [5]: [inspection_id#10127, food_code_era#10134, inspection_id#10151, facility_group#10156, outcome#10169]
+
+(32) HashAggregate
+Input [3]: [food_code_era#10134, facility_group#10156, outcome#10169]
+Keys [2]: [facility_group#10156, food_code_era#10134]
+Functions [2]: [partial_count(1), partial_avg(cast((outcome#10169 = Fail) as int))]
+Aggregate Attributes [3]: [count#10414L, sum#10415, count#10416L]
+Results [5]: [facility_group#10156, food_code_era#10134, count#10417L, sum#10418, count#10419L]
+
+(33) Exchange
+Input [5]: [facility_group#10156, food_code_era#10134, count#10417L, sum#10418, count#10419L]
+Arguments: hashpartitioning(facility_group#10156, food_code_era#10134, 8), ENSURE_REQUIREMENTS, [plan_id=5769]
+
+(34) HashAggregate
+Input [5]: [facility_group#10156, food_code_era#10134, count#10417L, sum#10418, count#10419L]
+Keys [2]: [facility_group#10156, food_code_era#10134]
+Functions [2]: [count(1), avg(cast((outcome#10169 = Fail) as int))]
+Aggregate Attributes [2]: [count(1)#10223L, avg(cast((outcome#10169 = Fail) as int))#10225]
+Results [4]: [facility_group#10156, food_code_era#10134, count(1)#10223L AS citations#10224L, round((avg(cast((outcome#10169 = Fail) as int))#10225 * 100.0), 2) AS fail_pct#10226]
+
+(35) AdaptiveSparkPlan
+Output [4]: [facility_group#10156, food_code_era#10134, citations#10224L, fail_pct#10226]
+Arguments: isFinalPlan=true
+

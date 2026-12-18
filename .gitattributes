@@ -1,0 +1,3 @@
+# keep LF everywhere so the bash scripts and Python files run inside the Linux containers
+* text=auto eol=lf
+*.png binary

@@ -1,0 +1,74 @@
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- == Final Plan ==
+   * HashAggregate (7)
+   +- AQEShuffleRead (6)
+      +- ShuffleQueryStage (5), Statistics(sizeInBytes=936.0 B, rowCount=20)
+         +- Exchange (4)
+            +- * HashAggregate (3)
+               +- * ColumnarToRow (2)
+                  +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (10)
+   +- Exchange (9)
+      +- HashAggregate (8)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [results#9696, violations#9697]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:9000/food/parquet/codec_test/zstd]
+ReadSchema: struct<results:string,violations:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [results#9696, violations#9697]
+
+(3) HashAggregate [codegen id : 1]
+Input [2]: [results#9696, violations#9697]
+Keys [1]: [results#9696]
+Functions [2]: [partial_count(1), partial_sum(length(violations#9697))]
+Aggregate Attributes [2]: [count#9749L, sum#9750L]
+Results [3]: [results#9696, count#9751L, sum#9752L]
+
+(4) Exchange
+Input [3]: [results#9696, count#9751L, sum#9752L]
+Arguments: hashpartitioning(results#9696, 8), ENSURE_REQUIREMENTS, [plan_id=1926]
+
+(5) ShuffleQueryStage
+Output [3]: [results#9696, count#9751L, sum#9752L]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [3]: [results#9696, count#9751L, sum#9752L]
+Arguments: coalesced
+
+(7) HashAggregate [codegen id : 2]
+Input [3]: [results#9696, count#9751L, sum#9752L]
+Keys [1]: [results#9696]
+Functions [2]: [count(1), sum(length(violations#9697))]
+Aggregate Attributes [2]: [count(1)#9741L, sum(length(violations#9697))#9743L]
+Results [3]: [results#9696, count(1)#9741L AS n#9742L, sum(length(violations#9697))#9743L AS chars#9744L]
+
+(8) HashAggregate
+Input [2]: [results#9696, violations#9697]
+Keys [1]: [results#9696]
+Functions [2]: [partial_count(1), partial_sum(length(violations#9697))]
+Aggregate Attributes [2]: [count#9749L, sum#9750L]
+Results [3]: [results#9696, count#9751L, sum#9752L]
+
+(9) Exchange
+Input [3]: [results#9696, count#9751L, sum#9752L]
+Arguments: hashpartitioning(results#9696, 8), ENSURE_REQUIREMENTS, [plan_id=1912]
+
+(10) HashAggregate
+Input [3]: [results#9696, count#9751L, sum#9752L]
+Keys [1]: [results#9696]
+Functions [2]: [count(1), sum(length(violations#9697))]
+Aggregate Attributes [2]: [count(1)#9741L, sum(length(violations#9697))#9743L]
+Results [3]: [results#9696, count(1)#9741L AS n#9742L, sum(length(violations#9697))#9743L AS chars#9744L]
+
+(11) AdaptiveSparkPlan
+Output [3]: [results#9696, n#9742L, chars#9744L]
+Arguments: isFinalPlan=true
+

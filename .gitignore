@@ -1,0 +1,17 @@
+# Data is never committed: the raw CSV and every generated Parquet/Delta file live outside the repo (HDFS).
+data/
+food-data/
+*.csv
+*.parquet
+*.snappy.parquet
+_delta_log/
+spark-warehouse/
+metastore_db/
+derby.log
+# Python / editor noise
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.vscode/
+.idea/

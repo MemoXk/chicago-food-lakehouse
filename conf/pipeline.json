@@ -1,0 +1,37 @@
+{
+  "dataset": {
+    "name": "City of Chicago - Food Inspections",
+    "view_id": "4ijn-s7e5",
+    "csv_url": "https://data.cityofchicago.org/api/v3/views/4ijn-s7e5/export.csv?accessType=DOWNLOAD",
+    "docs_url": "https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5",
+    "downloaded": "2026-12-17",
+    "scope": "full dataset (all rows in the export)"
+  },
+  "paths": {
+    "raw_csv": "hdfs://namenode:9000/food/raw/food_inspections.csv",
+    "parquet": "hdfs://namenode:9000/food/parquet/inspections_by_year",
+    "parquet_flat": "hdfs://namenode:9000/food/parquet/inspections_flat",
+    "codec_dir": "hdfs://namenode:9000/food/parquet/codec_test",
+    "bronze": "hdfs://namenode:9000/food/delta/bronze_inspections",
+    "silver": "hdfs://namenode:9000/food/delta/silver_inspections",
+    "silver_violations": "hdfs://namenode:9000/food/delta/silver_violations",
+    "quarantine": "hdfs://namenode:9000/food/delta/quarantine_inspections",
+    "dq_results": "hdfs://namenode:9000/food/delta/dq_results",
+    "gold": "hdfs://namenode:9000/food/delta/gold",
+    "scratch": "hdfs://namenode:9000/food/scratch"
+  },
+  "batches": [
+    {"id": 1, "label": "initial load", "start": "2010-01-01", "end": "2018-06-30"},
+    {"id": 2, "label": "incremental", "start": "2018-07-01", "end": "2021-12-31"},
+    {"id": 3, "label": "incremental", "start": "2022-01-01", "end": "2024-12-31"},
+    {"id": 4, "label": "incremental", "start": "2025-01-01", "end": "2026-12-31"}
+  ],
+  "bronze": {
+    "txn_app_id": "food_bronze_ingest",
+    "lineage_columns_from_batch": 3
+  },
+  "experiments": {
+    "codecs": ["uncompressed", "snappy", "gzip", "zstd"],
+    "timing_repeats": 5
+  }
+}

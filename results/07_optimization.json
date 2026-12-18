@@ -1,0 +1,581 @@
+{
+  "A_partition_pruning": {
+    "A0_flat_parquet_date_filter": {
+      "timing": {
+        "median_s": 0.409,
+        "min_s": 0.356,
+        "max_s": 0.515,
+        "runs_s": [
+          0.515,
+          0.417,
+          0.409,
+          0.388,
+          0.356
+        ]
+      },
+      "metrics": {
+        "execution_id": 8,
+        "duration_ms": 266,
+        "nodes": [
+          {
+            "node": "Scan parquet",
+            "metrics": {
+              "number of files read": "3",
+              "scan time": "total (min, med, max (stageId: taskId)) 66 ms (12 ms, 14 ms, 40 ms (stage 20.0: task 26))",
+              "metadata time": "0 ms",
+              "size of files read": "99.5 MiB",
+              "number of output rows": "40,000"
+            }
+          },
+          {
+            "node": "Exchange",
+            "metrics": {
+              "shuffle records written": "115",
+              "local merged chunks fetched": "0",
+              "shuffle write time": "1 ms",
+              "remote merged bytes read": "0.0 B",
+              "local merged blocks fetched": "0",
+              "corrupt merged block chunks": "0",
+              "remote merged reqs duration": "0 ms",
+              "remote merged blocks fetched": "0",
+              "records read": "115",
+              "local bytes read": "4.1 KiB",
+              "fetch wait time": "0 ms",
+              "remote bytes read": "0.0 B",
+              "merged fetch fallback count": "0",
+              "local blocks read": "1",
+              "remote merged chunks fetched": "0",
+              "remote blocks read": "0",
+              "data size": "6.6 KiB",
+              "local merged bytes read": "0.0 B",
+              "number of partitions": "8",
+              "remote reqs duration": "0 ms",
+              "remote bytes read to disk": "0.0 B",
+              "shuffle bytes written": "4.1 KiB"
+            }
+          }
+        ]
+      },
+      "result_rows": 10,
+      "plan_head": [
+        "== Physical Plan ==",
+        "AdaptiveSparkPlan (17)",
+        "+- == Final Plan ==",
+        "   TakeOrderedAndProject (10)",
+        "   +- * HashAggregate (9)",
+        "      +- AQEShuffleRead (8)",
+        "         +- ShuffleQueryStage (7), Statistics(sizeInBytes=6.6 KiB, rowCount=115)",
+        "            +- Exchange (6)",
+        "               +- * HashAggregate (5)",
+        "                  +- * Project (4)",
+        "                     +- * Filter (3)",
+        "                        +- * ColumnarToRow (2)",
+        "                           +- Scan parquet  (1)",
+        "+- == Initial Plan =="
+      ]
+    },
+    "A1_partitioned_date_filter_only": {
+      "timing": {
+        "median_s": 0.443,
+        "min_s": 0.382,
+        "max_s": 0.524,
+        "runs_s": [
+          0.432,
+          0.524,
+          0.443,
+          0.448,
+          0.382
+        ]
+      },
+      "metrics": {
+        "execution_id": 15,
+        "duration_ms": 557,
+        "nodes": [
+          {
+            "node": "Scan parquet",
+            "metrics": {
+              "number of files read": "17",
+              "scan time": "total (min, med, max (stageId: taskId)) 412 ms (85 ms, 327 ms, 327 ms (stage 41.0: task 49))",
+              "dynamic partition pruning time": "0 ms",
+              "metadata time": "0 ms",
+              "size of files read": "108.9 MiB",
+              "number of output rows": "19,228",
+              "number of partitions read": "17"
+            }
+          },
+          {
+            "node": "Exchange",
+            "metrics": {
+              "shuffle records written": "115",
+              "local merged chunks fetched": "0",
+              "shuffle write time": "1 ms",
+              "remote merged bytes read": "0.0 B",
+              "local merged blocks fetched": "0",
+              "corrupt merged block chunks": "0",
+              "remote merged reqs duration": "0 ms",
+              "remote merged blocks fetched": "0",
+              "records read": "115",
+              "local bytes read": "4.1 KiB",
+              "fetch wait time": "0 ms",
+              "remote bytes read": "0.0 B",
+              "merged fetch fallback count": "0",
+              "local blocks read": "1",
+              "remote merged chunks fetched": "0",
+              "remote blocks read": "0",
+              "data size": "6.6 KiB",
+              "local merged bytes read": "0.0 B",
+              "number of partitions": "8",
+              "remote reqs duration": "0 ms",
+              "remote bytes read to disk": "0.0 B",
+              "shuffle bytes written": "4.1 KiB"
+            }
+          }
+        ]
+      },
+      "result_rows": 10,
+      "plan_head": [
+        "== Physical Plan ==",
+        "AdaptiveSparkPlan (17)",
+        "+- == Final Plan ==",
+        "   TakeOrderedAndProject (10)",
+        "   +- * HashAggregate (9)",
+        "      +- AQEShuffleRead (8)",
+        "         +- ShuffleQueryStage (7), Statistics(sizeInBytes=6.6 KiB, rowCount=115)",
+        "            +- Exchange (6)",
+        "               +- * HashAggregate (5)",
+        "                  +- * Project (4)",
+        "                     +- * Filter (3)",
+        "                        +- * ColumnarToRow (2)",
+        "                           +- Scan parquet  (1)",
+        "+- == Initial Plan =="
+      ]
+    },
+    "A2_partitioned_partition_filter": {
+      "timing": {
+        "median_s": 0.283,
+        "min_s": 0.246,
+        "max_s": 0.292,
+        "runs_s": [
+          0.292,
+          0.283,
+          0.246,
+          0.291,
+          0.246
+        ]
+      },
+      "metrics": {
+        "execution_id": 22,
+        "duration_ms": 152,
+        "nodes": [
+          {
+            "node": "Scan parquet",
+            "metrics": {
+              "number of files read": "1",
+              "scan time": "total (min, med, max (stageId: taskId)) 33 ms (8 ms, 25 ms, 25 ms (stage 62.0: task 69))",
+              "dynamic partition pruning time": "0 ms",
+              "metadata time": "1 ms",
+              "size of files read": "6.5 MiB",
+              "number of output rows": "19,228",
+              "number of partitions read": "1"
+            }
+          },
+          {
+            "node": "Exchange",
+            "metrics": {
+              "shuffle records written": "115",
+              "local merged chunks fetched": "0",
+              "shuffle write time": "1 ms",
+              "remote merged bytes read": "0.0 B",
+              "local merged blocks fetched": "0",
+              "corrupt merged block chunks": "0",
+              "remote merged reqs duration": "0 ms",
+              "remote merged blocks fetched": "0",
+              "records read": "115",
+              "local bytes read": "4.1 KiB",
+              "fetch wait time": "0 ms",
+              "remote bytes read": "0.0 B",
+              "merged fetch fallback count": "0",
+              "local blocks read": "1",
+              "remote merged chunks fetched": "0",
+              "remote blocks read": "0",
+              "data size": "6.6 KiB",
+              "local merged bytes read": "0.0 B",
+              "number of partitions": "8",
+              "remote reqs duration": "0 ms",
+              "remote bytes read to disk": "0.0 B",
+              "shuffle bytes written": "4.1 KiB"
+            }
+          }
+        ]
+      },
+      "result_rows": 10,
+      "plan_head": [
+        "== Physical Plan ==",
+        "AdaptiveSparkPlan (17)",
+        "+- == Final Plan ==",
+        "   TakeOrderedAndProject (10)",
+        "   +- * HashAggregate (9)",
+        "      +- AQEShuffleRead (8)",
+        "         +- ShuffleQueryStage (7), Statistics(sizeInBytes=6.6 KiB, rowCount=115)",
+        "            +- Exchange (6)",
+        "               +- * HashAggregate (5)",
+        "                  +- * Project (4)",
+        "                     +- * Filter (3)",
+        "                        +- * ColumnarToRow (2)",
+        "                           +- Scan parquet  (1)",
+        "+- == Initial Plan =="
+      ]
+    },
+    "same_result": true
+  },
+  "B_caching": {
+    "rows": 319321,
+    "workload_no_cache": {
+      "median_s": 4.824,
+      "min_s": 4.62,
+      "max_s": 5.024,
+      "runs_s": [
+        5.024,
+        4.62,
+        4.824
+      ]
+    },
+    "cache_fill_s": 1.552,
+    "workload_with_cache": {
+      "median_s": 0.627,
+      "min_s": 0.622,
+      "max_s": 0.711,
+      "runs_s": [
+        0.711,
+        0.627,
+        0.622
+      ]
+    },
+    "cache_storage": [
+      {
+        "name": "*(1) Project [inspection_id#3409, inspection_year#3422, risk#3415, facility_group#3414, zip#3420, outcome#3427, violation_count#3428, inspection_category#3424, is_reinspection#3425]\n+- *(1) ColumnarToRow\n   +- FileScan parquet [inspection_id#3409,facility_group#3414,risk#3415,zip#3420,inspection_category#3424,is_reinspection#3425,outcome#3427,violation_count#3428,inspection_year#3422] Batched: true, DataFilters: [], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[hdfs://namenode:9000/food/delta/silver_inspections], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<inspection_id:int,facility_group:string,risk:string,zip:string,inspection_category:string,...\n",
+        "mem_bytes": 3964600,
+        "disk_bytes": 0,
+        "cached_partitions": 2
+      },
+      {
+        "name": "Delta Table State with Stats #10 - hdfs://namenode:9000/food/delta/silver_inspections/_delta_log",
+        "mem_bytes": 33705,
+        "disk_bytes": 0,
+        "cached_partitions": 50
+      },
+      {
+        "name": "Delta Table State #10 - hdfs://namenode:9000/food/delta/silver_inspections/_delta_log",
+        "mem_bytes": 41573,
+        "disk_bytes": 0,
+        "cached_partitions": 50
+      }
+    ],
+    "metrics_no_cache": {
+      "execution_id": 64,
+      "duration_ms": 522,
+      "nodes": [
+        {
+          "node": "Scan ExistingRDD Delta Table State #10 - hdfs://namenode:9000/food/delta/silver_inspections/_delta_log",
+          "metrics": {
+            "number of output rows": "42"
+          }
+        }
+      ]
+    },
+    "metrics_cached": {
+      "execution_id": 83,
+      "duration_ms": 138,
+      "nodes": [
+        {
+          "node": "Scan parquet",
+          "metrics": {
+            "scan time": "0 ms",
+            "number of output rows": "0"
+          }
+        },
+        {
+          "node": "InMemoryTableScan",
+          "metrics": {
+            "number of output rows": "319,321"
+          }
+        },
+        {
+          "node": "Exchange",
+          "metrics": {
+            "shuffle records written": "8",
+            "local merged chunks fetched": "0",
+            "shuffle write time": "total (min, med, max (stageId: taskId)) 1 ms (0 ms, 0 ms, 0 ms (stage 221.0: task 1141))",
+            "remote merged bytes read": "0.0 B",
+            "local merged blocks fetched": "0",
+            "corrupt merged block chunks": "0",
+            "remote merged reqs duration": "0 ms",
+            "remote merged blocks fetched": "0",
+            "records read": "8",
+            "local bytes read": "438.0 B",
+            "fetch wait time": "0 ms",
+            "remote bytes read": "0.0 B",
+            "merged fetch fallback count": "0",
+            "local blocks read": "2",
+            "remote merged chunks fetched": "0",
+            "remote blocks read": "0",
+            "data size": "total (min, med, max (stageId: taskId)) 368.0 B (184.0 B, 184.0 B, 184.0 B (stage 221.0: task 1140))",
+            "local merged bytes read": "0.0 B",
+            "number of partitions": "8",
+            "remote reqs duration": "0 ms",
+            "remote bytes read to disk": "0.0 B",
+            "shuffle bytes written": "total (min, med, max (stageId: taskId)) 438.0 B (217.0 B, 221.0 B, 221.0 B (stage 221.0: task 1140))"
+          }
+        }
+      ]
+    }
+  },
+  "C_broadcast_join": {
+    "C0_sort_merge_join": {
+      "timing": {
+        "median_s": 3.391,
+        "min_s": 3.339,
+        "max_s": 3.854,
+        "runs_s": [
+          3.854,
+          3.391,
+          3.339,
+          3.427,
+          3.377
+        ]
+      },
+      "metrics": {
+        "execution_id": 106,
+        "duration_ms": 487,
+        "nodes": [
+          {
+            "node": "Scan ExistingRDD Delta Table State #10 - hdfs://namenode:9000/food/delta/silver_inspections/_delta_log",
+            "metrics": {
+              "number of output rows": "42"
+            }
+          }
+        ]
+      },
+      "result_rows": 22,
+      "plan_head": [
+        "== Physical Plan ==",
+        "AdaptiveSparkPlan (35)",
+        "+- == Final Plan ==",
+        "   * HashAggregate (22)",
+        "   +- AQEShuffleRead (21)",
+        "      +- ShuffleQueryStage (20), Statistics(sizeInBytes=3.4 KiB, rowCount=44)",
+        "         +- Exchange (19)",
+        "            +- * HashAggregate (18)",
+        "               +- * Project (17)",
+        "                  +- * SortMergeJoin Inner (16)",
+        "                     :- * Sort (8)",
+        "                     :  +- AQEShuffleRead (7)",
+        "                     :     +- ShuffleQueryStage (6), Statistics(sizeInBytes=39.4 MiB, rowCount=1.03E+6)",
+        "                     :        +- Exchange (5)"
+      ]
+    },
+    "C1_broadcast_hash_join": {
+      "timing": {
+        "median_s": 3.162,
+        "min_s": 2.915,
+        "max_s": 3.236,
+        "runs_s": [
+          3.144,
+          3.236,
+          2.915,
+          3.193,
+          3.162
+        ]
+      },
+      "metrics": {
+        "execution_id": 127,
+        "duration_ms": 507,
+        "nodes": [
+          {
+            "node": "Scan ExistingRDD Delta Table State #10 - hdfs://namenode:9000/food/delta/silver_inspections/_delta_log",
+            "metrics": {
+              "number of output rows": "42"
+            }
+          }
+        ]
+      },
+      "result_rows": 22,
+      "plan_head": [
+        "== Physical Plan ==",
+        "AdaptiveSparkPlan (26)",
+        "+- == Final Plan ==",
+        "   * HashAggregate (16)",
+        "   +- AQEShuffleRead (15)",
+        "      +- ShuffleQueryStage (14), Statistics(sizeInBytes=4.3 KiB, rowCount=55)",
+        "         +- Exchange (13)",
+        "            +- * HashAggregate (12)",
+        "               +- * Project (11)",
+        "                  +- * BroadcastHashJoin Inner BuildRight (10)",
+        "                     :- * Project (4)",
+        "                     :  +- * Filter (3)",
+        "                     :     +- * ColumnarToRow (2)",
+        "                     :        +- Scan parquet  (1)"
+      ]
+    }
+  },
+  "D_repartition": {
+    "storage_small": {
+      "bytes": 132577388,
+      "files": 320,
+      "mb": 126.44
+    },
+    "storage_compacted": {
+      "bytes": 104286996,
+      "files": 3,
+      "mb": 99.46
+    },
+    "D0_320_small_files": {
+      "timing": {
+        "median_s": 4.603,
+        "min_s": 4.427,
+        "max_s": 4.946,
+        "runs_s": [
+          4.603,
+          4.946,
+          4.427,
+          4.916,
+          4.465
+        ]
+      },
+      "metrics": {
+        "execution_id": 135,
+        "duration_ms": 4302,
+        "nodes": [
+          {
+            "node": "Scan parquet",
+            "metrics": {
+              "number of files read": "320",
+              "scan time": "total (min, med, max (stageId: taskId)) 2.7 s (179 ms, 220 ms, 466 ms (stage 401.0: task 3052))",
+              "metadata time": "0 ms",
+              "size of files read": "126.4 MiB",
+              "number of output rows": "320,014"
+            }
+          },
+          {
+            "node": "Exchange",
+            "metrics": {
+              "shuffle records written": "312",
+              "local merged chunks fetched": "0",
+              "shuffle write time": "total (min, med, max (stageId: taskId)) 10 ms (0 ms, 0 ms, 1 ms (stage 401.0: task 3052))",
+              "remote merged bytes read": "0.0 B",
+              "local merged blocks fetched": "0",
+              "corrupt merged block chunks": "0",
+              "remote merged reqs duration": "0 ms",
+              "remote merged blocks fetched": "0",
+              "records read": "312",
+              "local bytes read": "18.2 KiB",
+              "fetch wait time": "0 ms",
+              "remote bytes read": "0.0 B",
+              "merged fetch fallback count": "0",
+              "local blocks read": "11",
+              "remote merged chunks fetched": "0",
+              "remote blocks read": "0",
+              "data size": "total (min, med, max (stageId: taskId)) 22.8 KiB (1976.0 B, 2.1 KiB, 2.2 KiB (stage 401.0: task 3055))",
+              "local merged bytes read": "0.0 B",
+              "number of partitions": "8",
+              "remote reqs duration": "0 ms",
+              "remote bytes read to disk": "0.0 B",
+              "shuffle bytes written": "total (min, med, max (stageId: taskId)) 18.2 KiB (1567.0 B, 1720.0 B, 1758.0 B (stage 401.0: task 3055))"
+            }
+          }
+        ]
+      },
+      "result_rows": 33,
+      "plan_head": [
+        "== Physical Plan ==",
+        "AdaptiveSparkPlan (11)",
+        "+- == Final Plan ==",
+        "   * HashAggregate (7)",
+        "   +- AQEShuffleRead (6)",
+        "      +- ShuffleQueryStage (5), Statistics(sizeInBytes=22.8 KiB, rowCount=312)",
+        "         +- Exchange (4)",
+        "            +- * HashAggregate (3)",
+        "               +- * ColumnarToRow (2)",
+        "                  +- Scan parquet  (1)",
+        "+- == Initial Plan ==",
+        "   HashAggregate (10)",
+        "   +- Exchange (9)",
+        "      +- HashAggregate (8)"
+      ]
+    },
+    "D1_3_compacted_files": {
+      "timing": {
+        "median_s": 2.231,
+        "min_s": 2.011,
+        "max_s": 2.456,
+        "runs_s": [
+          2.456,
+          2.393,
+          2.231,
+          2.17,
+          2.011
+        ]
+      },
+      "metrics": {
+        "execution_id": 142,
+        "duration_ms": 2074,
+        "nodes": [
+          {
+            "node": "Scan parquet",
+            "metrics": {
+              "number of files read": "3",
+              "scan time": "total (min, med, max (stageId: taskId)) 685 ms (170 ms, 186 ms, 329 ms (stage 429.0: task 3090))",
+              "metadata time": "0 ms",
+              "size of files read": "99.5 MiB",
+              "number of output rows": "320,014"
+            }
+          },
+          {
+            "node": "Exchange",
+            "metrics": {
+              "shuffle records written": "87",
+              "local merged chunks fetched": "0",
+              "shuffle write time": "total (min, med, max (stageId: taskId)) 2 ms (0 ms, 0 ms, 1 ms (stage 429.0: task 3090))",
+              "remote merged bytes read": "0.0 B",
+              "local merged blocks fetched": "0",
+              "corrupt merged block chunks": "0",
+              "remote merged reqs duration": "0 ms",
+              "remote merged blocks fetched": "0",
+              "records read": "87",
+              "local bytes read": "5.0 KiB",
+              "fetch wait time": "0 ms",
+              "remote bytes read": "0.0 B",
+              "merged fetch fallback count": "0",
+              "local blocks read": "3",
+              "remote merged chunks fetched": "0",
+              "remote blocks read": "0",
+              "data size": "total (min, med, max (stageId: taskId)) 6.3 KiB (2000.0 B, 2.2 KiB, 2.2 KiB (stage 429.0: task 3090))",
+              "local merged bytes read": "0.0 B",
+              "number of partitions": "8",
+              "remote reqs duration": "0 ms",
+              "remote bytes read to disk": "0.0 B",
+              "shuffle bytes written": "total (min, med, max (stageId: taskId)) 5.0 KiB (1575.0 B, 1761.0 B, 1797.0 B (stage 429.0: task 3090))"
+            }
+          }
+        ]
+      },
+      "result_rows": 33,
+      "plan_head": [
+        "== Physical Plan ==",
+        "AdaptiveSparkPlan (11)",
+        "+- == Final Plan ==",
+        "   * HashAggregate (7)",
+        "   +- AQEShuffleRead (6)",
+        "      +- ShuffleQueryStage (5), Statistics(sizeInBytes=6.3 KiB, rowCount=87)",
+        "         +- Exchange (4)",
+        "            +- * HashAggregate (3)",
+        "               +- * ColumnarToRow (2)",
+        "                  +- Scan parquet  (1)",
+        "+- == Initial Plan ==",
+        "   HashAggregate (10)",
+        "   +- Exchange (9)",
+        "      +- HashAggregate (8)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+== Physical Plan ==
+AdaptiveSparkPlan (21)
++- == Final Plan ==
+   * Sort (13)
+   +- AQEShuffleRead (12)
+      +- ShuffleQueryStage (11), Statistics(sizeInBytes=408.0 B, rowCount=17)
+         +- Exchange (10)
+            +- * HashAggregate (9)
+               +- AQEShuffleRead (8)
+                  +- ShuffleQueryStage (7), Statistics(sizeInBytes=408.0 B, rowCount=17)
+                     +- Exchange (6)
+                        +- * HashAggregate (5)
+                           +- * Project (4)
+                              +- * Filter (3)
+                                 +- * ColumnarToRow (2)
+                                    +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (20)
+   +- Exchange (19)
+      +- HashAggregate (18)
+         +- Exchange (17)
+            +- HashAggregate (16)
+               +- Project (15)
+                  +- Filter (14)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [violations#88, inspection_year#93]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:9000/food/parquet/inspections_by_year]
+ReadSchema: struct<violations:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [violations#88, inspection_year#93]
+
+(3) Filter [codegen id : 1]
+Input [2]: [violations#88, inspection_year#93]
+Condition : (Contains(upper(violations#88), RODENT) OR Contains(upper(violations#88), MICE))
+
+(4) Project [codegen id : 1]
+Output [1]: [inspection_year#93]
+Input [2]: [violations#88, inspection_year#93]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [inspection_year#93]
+Keys [1]: [inspection_year#93]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1025L]
+Results [2]: [inspection_year#93, count#1026L]
+
+(6) Exchange
+Input [2]: [inspection_year#93, count#1026L]
+Arguments: hashpartitioning(inspection_year#93, 8), ENSURE_REQUIREMENTS, [plan_id=4992]
+
+(7) ShuffleQueryStage
+Output [2]: [inspection_year#93, count#1026L]
+Arguments: 0
+
+(8) AQEShuffleRead
+Input [2]: [inspection_year#93, count#1026L]
+Arguments: coalesced
+
+(9) HashAggregate [codegen id : 2]
+Input [2]: [inspection_year#93, count#1026L]
+Keys [1]: [inspection_year#93]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1022L]
+Results [2]: [inspection_year#93, count(1)#1022L AS inspections_mentioning_rodents#1021L]
+
+(10) Exchange
+Input [2]: [inspection_year#93, inspections_mentioning_rodents#1021L]
+Arguments: rangepartitioning(inspection_year#93 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=5024]
+
+(11) ShuffleQueryStage
+Output [2]: [inspection_year#93, inspections_mentioning_rodents#1021L]
+Arguments: 1
+
+(12) AQEShuffleRead
+Input [2]: [inspection_year#93, inspections_mentioning_rodents#1021L]
+Arguments: coalesced
+
+(13) Sort [codegen id : 3]
+Input [2]: [inspection_year#93, inspections_mentioning_rodents#1021L]
+Arguments: [inspection_year#93 ASC NULLS FIRST], true, 0
+
+(14) Filter
+Input [2]: [violations#88, inspection_year#93]
+Condition : (Contains(upper(violations#88), RODENT) OR Contains(upper(violations#88), MICE))
+
+(15) Project
+Output [1]: [inspection_year#93]
+Input [2]: [violations#88, inspection_year#93]
+
+(16) HashAggregate
+Input [1]: [inspection_year#93]
+Keys [1]: [inspection_year#93]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1025L]
+Results [2]: [inspection_year#93, count#1026L]
+
+(17) Exchange
+Input [2]: [inspection_year#93, count#1026L]
+Arguments: hashpartitioning(inspection_year#93, 8), ENSURE_REQUIREMENTS, [plan_id=4963]
+
+(18) HashAggregate
+Input [2]: [inspection_year#93, count#1026L]
+Keys [1]: [inspection_year#93]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1022L]
+Results [2]: [inspection_year#93, count(1)#1022L AS inspections_mentioning_rodents#1021L]
+
+(19) Exchange
+Input [2]: [inspection_year#93, inspections_mentioning_rodents#1021L]
+Arguments: rangepartitioning(inspection_year#93 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=4966]
+
+(20) Sort
+Input [2]: [inspection_year#93, inspections_mentioning_rodents#1021L]
+Arguments: [inspection_year#93 ASC NULLS FIRST], true, 0
+
+(21) AdaptiveSparkPlan
+Output [2]: [inspection_year#93, inspections_mentioning_rodents#1021L]
+Arguments: isFinalPlan=true
+

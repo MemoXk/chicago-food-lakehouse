@@ -1,0 +1,53 @@
+00:24:05.726 [Thread-6] WARN  org.apache.spark.sql.catalyst.util.SparkStringUtils - Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+before: {'bronze': {'rows': 320014, 'version': 3}, 'silver': {'rows': 319321, 'version': 7}, 'silver_violations': {'rows': 1033086, 'version': 3}, 'quarantine': {'rows': 693, 'version': 3}, 'dq_results': {'rows': 76, 'version': 3}}
+
+==============================================================================
+batch3_rerun: Parquet -> Bronze  (2022-01-01 .. 2024-12-31)
+==============================================================================
+{'source_rows': 54425, 'seconds': 4.01, 'version_before': 3, 'version_after': 3, 'write_skipped_by_txn': True}
+
+==============================================================================
+batch3_rerun: Bronze -> clean + validate
+==============================================================================
+{'rows_in': 54425, 'valid': 54419, 'invalid': 6, 'exact_duplicates': 0, 'duplicate_ids': 0, 'quarantined_by_rule': {'E8_duplicate_report': 6}, 'seconds': 14.9}
+
+==============================================================================
+batch3_rerun: Silver MERGE
+==============================================================================
+{'mode': 'incremental (MERGE on inspection_id)', 'last_operation': {'version': 8, 'operation': 'MERGE', 'metrics': {'numOutputRows': '54419', 'numTargetBytesAdded': '6674719', 'numTargetRowsInserted': '0', 'numTargetFilesAdded': '3', 'materializeSourceTimeMs': '7815', 'numTargetRowsMatchedDeleted': '0', 'numTargetFilesRemoved': '3', 'numTargetRowsMatchedUpdated': '0', 'executionTimeMs': '14444', 'numTargetDeletionVectorsUpdated': '0', 'numTargetRowsCopied': '54419', 'rewriteTimeMs': '4786', 'numTargetRowsUpdated': '0', 'numTargetDeletionVectorsRemoved': '0', 'numTargetRowsDeleted': '0', 'scanTimeMs': '1829', 'numSourceRows': '54419', 'numTargetDeletionVectorsAdded': '0', 'numTargetChangeFilesAdded': '0', 'numTargetRowsNotMatchedBySourceUpdated': '0', 'numTargetRowsNotMatchedBySourceDeleted': '0', 'numTargetBytesRemoved': '6664921'}}, 'seconds': 20.72}
+
+==============================================================================
+batch3_rerun: parse violations
+==============================================================================
+
+==============================================================================
+batch3_rerun: quarantine + dq_results
+==============================================================================
++--------------------------------------+---------+------------+-----------+----------+-----------------------------------+
+|rule_id                               |severity |rows_checked|rows_failed|failed_pct|action                             |
++--------------------------------------+---------+------------+-----------+----------+-----------------------------------+
+|D1_exact_duplicate_rows               |duplicate|54419       |0          |0.0       |dropped                            |
+|D2_duplicate_inspection_id            |duplicate|54419       |0          |0.0       |keep 1 row per id                  |
+|E1_missing_inspection_id              |error    |54425       |0          |0.0       |quarantine                         |
+|E2_missing_or_bad_date                |error    |54425       |0          |0.0       |quarantine                         |
+|E3_future_date                        |error    |54425       |0          |0.0       |quarantine                         |
+|E4_unknown_result                     |error    |54425       |0          |0.0       |quarantine                         |
+|E5_no_establishment_id                |error    |54425       |0          |0.0       |quarantine                         |
+|E6_malformed_csv_row                  |error    |54425       |0          |0.0       |quarantine                         |
+|E7_pass_contradicts_violations        |error    |54425       |0          |0.0       |quarantine                         |
+|E8_duplicate_report                   |error    |54425       |6          |0.011     |quarantine (first copy kept)       |
+|W1_risk_missing_or_All                |warning  |54425       |36         |0.066     |set risk='Unknown', risk_level NULL|
+|W2_facility_type_missing              |warning  |54425       |237        |0.435     |set facility_type='UNKNOWN'        |
+|W3_city_imputed_from_zip              |warning  |54425       |26         |0.048     |city set to CHICAGO                |
+|W4_city_misspelling_fixed             |warning  |54425       |27         |0.05      |city set to CHICAGO                |
+|W5_outside_chicago_or_no_city         |warning  |54425       |44         |0.081     |flag only                          |
+|W6_zip_missing_or_invalid             |warning  |54425       |4          |0.007     |zip set to NULL                    |
+|W7_no_coordinates                     |warning  |54425       |193        |0.355     |flag only                          |
+|W8_coordinates_out_of_bounds          |warning  |54425       |0          |0.0       |coordinates set to NULL            |
+|W9_violations_on_non_inspection_result|warning  |54425       |148        |0.272     |flag only                          |
++--------------------------------------+---------+------------+-----------+----------+-----------------------------------+
+
+after: {'bronze': {'rows': 320014, 'version': 3}, 'silver': {'rows': 319321, 'version': 8}, 'silver_violations': {'rows': 1033086, 'version': 4}, 'quarantine': {'rows': 693, 'version': 4}, 'dq_results': {'rows': 76, 'version': 4}}
+duplicate inspection_id values in Silver: 0
+naive append demo: {'after_first_run': 54425, 'after_rerun': 108850}
+[saved] results/03_incremental_batch3_rerun.json

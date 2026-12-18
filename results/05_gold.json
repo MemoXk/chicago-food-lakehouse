@@ -1,0 +1,13 @@
+{
+  "tables": {
+    "gold_followup_after_fail": 17,
+    "gold_kpi_yearly": 17,
+    "gold_kpi_overall": 1,
+    "gold_outcomes_by_risk_year": 67,
+    "gold_outcomes_by_facility": 11,
+    "gold_outcomes_by_inspection_type": 12,
+    "gold_outcomes_by_zip": 63,
+    "gold_violation_stats": 110,
+    "gold_violation_severity": 19
+  }
+}

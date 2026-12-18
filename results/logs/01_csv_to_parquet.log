@@ -1,0 +1,75 @@
+
+==============================================================================
+1. Load CSV with an explicit schema
+==============================================================================
+[saved] results/schema_raw_csv.txt
+root
+ |-- inspection_id: integer (nullable = true)
+ |-- dba_name: string (nullable = true)
+ |-- aka_name: string (nullable = true)
+ |-- license_no: integer (nullable = true)
+ |-- facility_type: string (nullable = true)
+ |-- risk: string (nullable = true)
+ |-- address: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- state: string (nullable = true)
+ |-- zip: string (nullable = true)
+ |-- inspection_date: date (nullable = true)
+ |-- inspection_type: string (nullable = true)
+ |-- results: string (nullable = true)
+ |-- violations: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- location: string (nullable = true)
+ |-- _corrupt_record: string (nullable = true)
+
+rows=320,014  malformed rows=0  dates 2010-01-04 .. 2026-12-16
++-------------+--------------------+--------------------+---------------+---------------+------------------+--------------+
+|inspection_id|            dba_name|       facility_type|           risk|inspection_date|           results|      latitude|
++-------------+--------------------+--------------------+---------------+---------------+------------------+--------------+
+|      2648250|           TACO BELL|                NULL|Risk 2 (Medium)|     2026-12-16|         Not Ready|41.86753862662|
+|      2648220|LADYBUG & FRIEND'...|Children's Servic...|  Risk 1 (High)|     2026-12-16|              Pass|42.01152600774|
+|      2648236|   MOLLY'S  CUPCAKES|          Restaurant|Risk 2 (Medium)|     2026-12-16|Pass w/ Conditions|41.88754294139|
+|      2648221|      EXPERIENCE 868|          Restaurant|  Risk 1 (High)|     2026-12-16|              Pass| 41.8985700787|
+|      2648251|                OCCO|                NULL|  Risk 1 (High)|     2026-12-16|         Not Ready|41.88331789449|
++-------------+--------------------+--------------------+---------------+---------------+------------------+--------------+
+only showing top 5 rows
+
+
+==============================================================================
+2. Write Parquet partitioned by inspection_year (snappy)
+==============================================================================
+[saved] results/schema_parquet.txt
++---------------+-----+
+|inspection_year|count|
++---------------+-----+
+|           2010|18068|
+|           2011|18747|
+|           2012|18866|
+|           2013|20947|
+|           2014|21540|
+|           2015|20911|
+|           2016|22818|
+|           2017|21587|
+|           2018|17191|
+|           2019|19052|
+|           2020|15123|
+|           2021|15868|
+|           2022|16936|
+|           2023|18261|
+|           2024|19228|
+|           2025|19205|
+|           2026|15666|
++---------------+-----+
+
+{'bytes': 114146822, 'files': 17, 'mb': 108.86} {'bytes': 104286996, 'files': 3, 'mb': 99.46}
+
+==============================================================================
+3. Compression codecs (same data, 4 files each)
+==============================================================================
+uncompressed  size=  278.57 MB  write= 21.24s  scan median=2.678s
+snappy        size=   99.46 MB  write=  3.68s  scan median=2.286s
+gzip          size=   57.14 MB  write= 15.11s  scan median=2.751s
+zstd          size=   50.55 MB  write=  3.53s  scan median=1.965s
+[saved] results/plans/codec_scan_zstd.txt
+[saved] results/01_csv_to_parquet.json

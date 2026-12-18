@@ -1,0 +1,101 @@
+
+==============================================================================
+Q1_outcome_distribution
+==============================================================================
+[saved] results/plans/Q1_outcome_distribution_csv.txt
+csv      median=2.998s runs=[2.777, 2.74, 3.53, 3.063, 2.998]
+[saved] results/plans/Q1_outcome_distribution_parquet.txt
+parquet  median=0.710s runs=[0.962, 0.71, 0.711, 0.544, 0.487]
++--------------------+-----------+
+|             results|inspections|
++--------------------+-----------+
+|                Pass|     165705|
+|                Fail|      61605|
+|  Pass w/ Conditions|      47321|
+|     Out of Business|      26123|
+|            No Entry|      14468|
+|           Not Ready|       4696|
+|Business Not Located|         96|
++--------------------+-----------+
+
+same result on both formats: True  speed-up x4.22
+
+==============================================================================
+Q2_fail_rate_by_risk_2023_2025
+==============================================================================
+[saved] results/plans/Q2_fail_rate_by_risk_2023_2025_csv.txt
+csv      median=2.910s runs=[2.91, 2.531, 3.331, 3.089, 2.773]
+[saved] results/plans/Q2_fail_rate_by_risk_2023_2025_parquet.txt
+parquet  median=0.312s runs=[0.298, 0.356, 0.36, 0.311, 0.312]
++---------------+---------------+-----------+--------+
+|inspection_year|           risk|inspections|fail_pct|
++---------------+---------------+-----------+--------+
+|           2023|           NULL|          1|     0.0|
+|           2023|  Risk 1 (High)|      12801|   24.77|
+|           2023|Risk 2 (Medium)|       1985|   24.74|
+|           2023|   Risk 3 (Low)|        626|   27.64|
+|           2024|  Risk 1 (High)|      12882|   21.97|
+|           2024|Risk 2 (Medium)|       2471|   20.48|
+|           2024|   Risk 3 (Low)|        642|   22.59|
+|           2025|  Risk 1 (High)|      13201|   21.01|
+|           2025|Risk 2 (Medium)|       2168|   20.94|
+|           2025|   Risk 3 (Low)|        691|   23.59|
++---------------+---------------+-----------+--------+
+
+same result on both formats: True  speed-up x9.33
+
+==============================================================================
+Q3_top_facility_types_by_fail_rate
+==============================================================================
+[saved] results/plans/Q3_top_facility_types_by_fail_rate_csv.txt
+csv      median=2.672s runs=[2.906, 2.77, 2.541, 2.24, 2.672]
+[saved] results/plans/Q3_top_facility_types_by_fail_rate_parquet.txt
+parquet  median=0.663s runs=[0.663, 0.702, 0.745, 0.637, 0.657]
++--------------------+-----------+--------+
+|       facility_type|inspections|fail_pct|
++--------------------+-----------+--------+
+|                NULL|        744|   52.96|
+|              LIQUOR|       1178|   36.76|
+|           WHOLESALE|        544|   36.76|
+|MOBILE FOOD DISPE...|        884|   29.98|
+|MOBILE FOOD PREPARER|       1201|   27.81|
+|  DAYCARE COMBO 1586|        520|   26.35|
+|       GROCERY STORE|      33043|    26.1|
+|      LONG TERM CARE|       2322|   24.72|
+|              BAKERY|       3952|    24.6|
+|DAYCARE (2 - 6 YE...|       2847|   22.34|
++--------------------+-----------+--------+
+
+same result on both formats: True  speed-up x4.03
+
+==============================================================================
+Q4_rodent_mentions_per_year
+==============================================================================
+[saved] results/plans/Q4_rodent_mentions_per_year_csv.txt
+csv      median=5.644s runs=[5.883, 5.644, 5.829, 5.637, 5.545]
+[saved] results/plans/Q4_rodent_mentions_per_year_parquet.txt
+parquet  median=3.401s runs=[3.788, 4.092, 3.038, 3.102, 3.401]
++---------------+------------------------------+
+|inspection_year|inspections_mentioning_rodents|
++---------------+------------------------------+
+|           2010|                          2628|
+|           2011|                          2811|
+|           2012|                          2827|
+|           2013|                          2714|
+|           2014|                          2767|
+|           2015|                          2738|
+|           2016|                          3037|
+|           2017|                          2860|
+|           2018|                          2433|
+|           2019|                          2722|
+|           2020|                          2107|
+|           2021|                          2283|
+|           2022|                          2636|
+|           2023|                          2839|
+|           2024|                          2822|
+|           2025|                          2995|
+|           2026|                          2649|
++---------------+------------------------------+
+
+same result on both formats: True  speed-up x1.66
+[saved] results/02_csv_vs_parquet.json

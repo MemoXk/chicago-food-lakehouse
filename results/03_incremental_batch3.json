@@ -1,0 +1,128 @@
+{
+  "batch": {
+    "id": 3,
+    "label": "incremental",
+    "start": "2022-01-01",
+    "end": "2024-12-31"
+  },
+  "run": "batch3",
+  "steps": {
+    "bronze": {
+      "source_rows": 54425,
+      "seconds": 10.25,
+      "version_before": 1,
+      "version_after": 2,
+      "write_skipped_by_txn": false
+    },
+    "validate": {
+      "rows_in": 54425,
+      "valid": 54419,
+      "invalid": 6,
+      "exact_duplicates": 0,
+      "duplicate_ids": 0,
+      "quarantined_by_rule": {
+        "E8_duplicate_report": 6
+      },
+      "seconds": 18.18
+    },
+    "silver": {
+      "mode": "incremental (MERGE on inspection_id)",
+      "last_operation": {
+        "version": 6,
+        "operation": "MERGE",
+        "metrics": {
+          "numOutputRows": "54419",
+          "numTargetBytesAdded": "6664921",
+          "numTargetRowsInserted": "54419",
+          "numTargetFilesAdded": "3",
+          "materializeSourceTimeMs": "9451",
+          "numTargetRowsMatchedDeleted": "0",
+          "numTargetFilesRemoved": "0",
+          "numTargetRowsMatchedUpdated": "0",
+          "executionTimeMs": "13071",
+          "numTargetDeletionVectorsUpdated": "0",
+          "numTargetRowsCopied": "0",
+          "rewriteTimeMs": "2036",
+          "numTargetRowsUpdated": "0",
+          "numTargetDeletionVectorsRemoved": "0",
+          "numTargetRowsDeleted": "0",
+          "scanTimeMs": "1561",
+          "numSourceRows": "54419",
+          "numTargetDeletionVectorsAdded": "0",
+          "numTargetChangeFilesAdded": "0",
+          "numTargetRowsNotMatchedBySourceUpdated": "0",
+          "numTargetRowsNotMatchedBySourceDeleted": "0",
+          "numTargetBytesRemoved": "0"
+        }
+      },
+      "seconds": 21.16
+    },
+    "silver_violations": {
+      "last_operation": {
+        "version": 2,
+        "operation": "WRITE",
+        "metrics": {
+          "numOutputRows": "175190",
+          "numRemovedBytes": "0",
+          "numOutputBytes": "14397492",
+          "numCopiedRows": "0",
+          "numFiles": "9",
+          "numAddedChangeFiles": "0",
+          "numDeletedRows": "0",
+          "numRemovedFiles": "0"
+        }
+      },
+      "seconds": 12.24
+    }
+  },
+  "before": {
+    "bronze": {
+      "rows": 230718,
+      "version": 1
+    },
+    "silver": {
+      "rows": 230036,
+      "version": 5
+    },
+    "silver_violations": {
+      "rows": 756380,
+      "version": 1
+    },
+    "quarantine": {
+      "rows": 682,
+      "version": 1
+    },
+    "dq_results": {
+      "rows": 38,
+      "version": 1
+    }
+  },
+  "after": {
+    "bronze": {
+      "rows": 285143,
+      "version": 2
+    },
+    "silver": {
+      "rows": 284455,
+      "version": 6
+    },
+    "silver_violations": {
+      "rows": 931570,
+      "version": 2
+    },
+    "quarantine": {
+      "rows": 688,
+      "version": 2
+    },
+    "dq_results": {
+      "rows": 57,
+      "version": 2
+    }
+  },
+  "duplicate_ids_in_silver": 0,
+  "silver_rows_by_batch": {
+    "3": 54419,
+    "1": 172207,
+    "2": 57829
+  }
+}

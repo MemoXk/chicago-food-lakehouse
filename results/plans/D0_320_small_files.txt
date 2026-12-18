@@ -1,0 +1,74 @@
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- == Final Plan ==
+   * HashAggregate (7)
+   +- AQEShuffleRead (6)
+      +- ShuffleQueryStage (5), Statistics(sizeInBytes=22.8 KiB, rowCount=312)
+         +- Exchange (4)
+            +- * HashAggregate (3)
+               +- * ColumnarToRow (2)
+                  +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (10)
+   +- Exchange (9)
+      +- HashAggregate (8)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [risk#13037, results#13044, violations#13045]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:9000/food/scratch/small_files_320]
+ReadSchema: struct<risk:string,results:string,violations:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [risk#13037, results#13044, violations#13045]
+
+(3) HashAggregate [codegen id : 1]
+Input [3]: [risk#13037, results#13044, violations#13045]
+Keys [2]: [risk#13037, results#13044]
+Functions [2]: [partial_count(1), partial_avg(length(violations#13045))]
+Aggregate Attributes [3]: [count#13098L, sum#13099, count#13100L]
+Results [5]: [risk#13037, results#13044, count#13101L, sum#13102, count#13103L]
+
+(4) Exchange
+Input [5]: [risk#13037, results#13044, count#13101L, sum#13102, count#13103L]
+Arguments: hashpartitioning(risk#13037, results#13044, 8), ENSURE_REQUIREMENTS, [plan_id=7523]
+
+(5) ShuffleQueryStage
+Output [5]: [risk#13037, results#13044, count#13101L, sum#13102, count#13103L]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [5]: [risk#13037, results#13044, count#13101L, sum#13102, count#13103L]
+Arguments: coalesced
+
+(7) HashAggregate [codegen id : 2]
+Input [5]: [risk#13037, results#13044, count#13101L, sum#13102, count#13103L]
+Keys [2]: [risk#13037, results#13044]
+Functions [2]: [count(1), avg(length(violations#13045))]
+Aggregate Attributes [2]: [count(1)#13089L, avg(length(violations#13045))#13091]
+Results [4]: [risk#13037, results#13044, count(1)#13089L AS n#13090L, avg(length(violations#13045))#13091 AS avg_len#13092]
+
+(8) HashAggregate
+Input [3]: [risk#13037, results#13044, violations#13045]
+Keys [2]: [risk#13037, results#13044]
+Functions [2]: [partial_count(1), partial_avg(length(violations#13045))]
+Aggregate Attributes [3]: [count#13098L, sum#13099, count#13100L]
+Results [5]: [risk#13037, results#13044, count#13101L, sum#13102, count#13103L]
+
+(9) Exchange
+Input [5]: [risk#13037, results#13044, count#13101L, sum#13102, count#13103L]
+Arguments: hashpartitioning(risk#13037, results#13044, 8), ENSURE_REQUIREMENTS, [plan_id=7509]
+
+(10) HashAggregate
+Input [5]: [risk#13037, results#13044, count#13101L, sum#13102, count#13103L]
+Keys [2]: [risk#13037, results#13044]
+Functions [2]: [count(1), avg(length(violations#13045))]
+Aggregate Attributes [2]: [count(1)#13089L, avg(length(violations#13045))#13091]
+Results [4]: [risk#13037, results#13044, count(1)#13089L AS n#13090L, avg(length(violations#13045))#13091 AS avg_len#13092]
+
+(11) AdaptiveSparkPlan
+Output [4]: [risk#13037, results#13044, n#13090L, avg_len#13092]
+Arguments: isFinalPlan=true
+
